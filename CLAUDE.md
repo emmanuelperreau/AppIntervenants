@@ -3,7 +3,7 @@
 Projet conforme au CLAUDE.md global : HTML / CSS minimaliste écrits main, JS Vanilla DOM-local, servis en fichiers statiques bruts sur GitHub Pages. **Aucun build navigateur, aucun bundler, aucun framework, aucune dépendance runtime.**
 
 ## Conforme au global
-- HTML + CSS écrits main (`styles.css`, classes sémantiques, dark mode en `prefers-color-scheme`).
+- HTML + CSS écrits main (`styles/*.css`, classes sémantiques, dark mode en `prefers-color-scheme`).
 - JS Vanilla en modules ES natifs (`src/*.js`), chargés directement par le navigateur.
 - Icônes en SVG inline. Partiels d'onglets chargés par `fetch()`.
 - PWA : `sw.js` et manifests écrits main.
@@ -11,7 +11,7 @@ Projet conforme au CLAUDE.md global : HTML / CSS minimaliste écrits main, JS Va
 - `CACHE_VERSION` (`sw.js`) ne se bumpe JAMAIS à la main : le fichier porte `'__BUILD_VERSION__'`, que `scripts/build-site.sh` remplace par un hash du contenu de `_site/` (`scripts/sw-version.js`). Même contenu = même version (un redéploiement n'invalide rien), tout changement de fichier déployé = nouvelle version. Le build échoue si la substitution n'a pas eu lieu.
 
 ## Exception Node, limitée aux tests et au build CI
-Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh`.
+Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh` et à `scripts/check-links.js` (job `Check Links`).
 
 Justification : ce module calcule des salaires. On garde la garantie « le code livré au navigateur est exactement celui couvert par les tests » (fichier unique, importé par le navigateur ET testé). C'est la seule chose que le global ne peut pas fournir pour un calcul interactif côté client.
 
@@ -20,7 +20,7 @@ Rien d'autre n'introduit de Node ni de dépendance runtime : le code servi au na
 ## Levé du global, et pourquoi
 - **Python / uv** : sans objet, PWA 100 % client sans runtime serveur.
 - **HTMX** : sans objet, site 100 % statique (aucun backend pour servir des fragments). On utilise l'allocation « JS Vanilla DOM-local » de la règle.
-- **pytest** : les seuls tests portent sur le calculateur JS, lancés par Vitest.
+- **pytest** : les seuls tests sont ceux de `src/*.test.js`, lancés par Vitest.
 
 ## Commandes
 - `./node_modules/.bin/vitest run` : tests.
@@ -28,7 +28,7 @@ Rien d'autre n'introduit de Node ni de dépendance runtime : le code servi au na
 - `./node_modules/.bin/eslint '**/*.{js,ts}' --ignore-pattern 'dist/**' --ignore-pattern 'node_modules/**'` / `./node_modules/.bin/prettier` : lint et format.
 - Servir en local : `uv run python -m http.server 8004` à la racine (port de `.claude/launch.json`), ouvrir `index.html` (ajouter `?agence=loches` pour l'autre agence).
 
-Ni `npm`, ni `npx`, ni `node` ou `python` nus : lancer les binaires de `node_modules/.bin` directement. La CI (GitHub Actions) rejoue lint, tests et types.
+Ni `npm`, ni `npx`, ni `node` ou `python` nus : lancer les binaires de `node_modules/.bin` directement. Depuis le 10/11/2026, `npm`, `npx` et `node` ouvrent un dialogue de permission (règle `ask` du réglage global de Claude Code) : ils ne passent plus librement, chaque appel attend un accord explicite. Remettre `node_modules` au niveau de `package-lock.json` (`npm ci`) passe donc par ce dialogue. La CI (GitHub Actions) rejoue lint, tests et types.
 
 ## Livraison
 - Dépôt public : le push publie. Avant tout push, l'agent `relecteur` relit `origin/main..<sha>` en dépôt public ; sur `PASSE` seulement, ce sha relu se consigne (`echo <sha> > "$(git rev-parse --absolute-git-dir)/relecture-passee"`), puis push. Le pre-push central (`~/.claude/git-hooks/pre-push`, activé par `.claude/relecture-avant-push`) refuse tout push dont le sha n'est pas celui consigné, d'où qu'il parte (session ou terminal) : un commit fait après la relecture se relit à nouveau. Limite connue : un saut volontaire des hooks (`--no-verify`, `core.hooksPath`) y échappe ; jamais l'un ni l'autre ici. Seule une règle côté GitHub fermerait ce chemin.
