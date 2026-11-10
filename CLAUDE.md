@@ -11,7 +11,7 @@ Projet conforme au CLAUDE.md global : HTML / CSS minimaliste écrits main, JS Va
 - `CACHE_VERSION` (`sw.js`) ne se bumpe JAMAIS à la main : le fichier porte `'__BUILD_VERSION__'`, que `scripts/build-site.sh` remplace par un hash du contenu de `_site/` (`scripts/sw-version.js`). Même contenu = même version (un redéploiement n'invalide rien), tout changement de fichier déployé = nouvelle version. Le build échoue si la substitution n'a pas eu lieu.
 
 ## Exception Node, limitée aux tests et au build CI
-Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh` et à `scripts/check-links.js` (job `Check Links`).
+Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh` et à `scripts/check-links.js` (job `links`, étape `Check Links`).
 
 Justification : ce module calcule des salaires. On garde la garantie « le code livré au navigateur est exactement celui couvert par les tests » (fichier unique, importé par le navigateur ET testé). C'est la seule chose que le global ne peut pas fournir pour un calcul interactif côté client.
 
