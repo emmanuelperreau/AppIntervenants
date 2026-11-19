@@ -14,11 +14,13 @@ import {
     calculateTotalMoyen,
     calculateCoutEmployeur
 } from './calculator.js';
-import { chargerGrille, grilleDeSecours, postesDuSimulateur, urlDuFlux } from './grille-sirh.js';
+import { chargerGrille, grilleDeSecours, jourDemande, postesDuSimulateur, urlDuFlux } from './grille-sirh.js';
 
 // Le simulateur démarre tout de suite sur la grille de config.js, puis prend celle du SIRH
 // (taux par niveau et SMIC) dès qu'elle arrive : il n'attend jamais le réseau.
-const GRILLE_DEPART = grilleDeSecours(GRILLE_SALARIALE);
+// `?jour=AAAA-MM-JJ` simule une date (grille à venir) ; sinon, le jour de Paris de l'horloge.
+const JOUR_DEMANDE = jourDemande(window.location);
+const GRILLE_DEPART = grilleDeSecours(GRILLE_SALARIALE, JOUR_DEMANDE ?? undefined);
 
 // CONSTANTES depuis GRILLE_SALARIALE
 let SMIC_HORAIRE           = GRILLE_DEPART.smicHoraire;
@@ -181,9 +183,14 @@ inputs.rate?.addEventListener('input', () => { tauxParDefaut = false; posteChois
 loadAgencyConfig();
 calculate();
 
-chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) }).then(grille => {
+chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location), jour: JOUR_DEMANDE }).then(grille => {
     SMIC_HORAIRE = grille.smicHoraire;
     POSTES = postesDuSimulateur(grille);
+    const jourAffiche = document.getElementById('sim-grille-jour');
+    if (jourAffiche && grille.simulee) {
+        jourAffiche.textContent = `Simulation au ${grille.enVigueurAu.split('-').reverse().join('/')} : taux et SMIC de cette date.`;
+        jourAffiche.hidden = false;
+    }
     remplirPostes();
     // Un poste choisi qui n'existe plus dans la grille du SIRH cède la place au premier affiché.
     if (posteChoisi && !POSTES.some(p => p.label === posteChoisi)) posteChoisi = POSTES[0]?.label ?? null;

@@ -17,6 +17,32 @@ export function urlDuFlux(lieu) {
 }
 
 /**
+ * Jour du calendrier à Paris (AAAA-MM-JJ) pour l'instant donné : une grille qui prend effet
+ * le 01/12 s'applique dès minuit heure de Paris, quel que soit le fuseau de l'appareil.
+ * @param {Date} d
+ */
+export function jourDeParis(d) {
+  const parties = new Intl.DateTimeFormat('fr-FR', {
+    timeZone: 'Europe/Paris',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(d);
+  /** @param {string} t */
+  const v = (t) => parties.find((x) => x.type === t)?.value ?? '';
+  return `${v('year')}-${v('month')}-${v('day')}`;
+}
+
+/**
+ * Jour demandé par `?jour=AAAA-MM-JJ` (simulation d'une date à venir), sinon null.
+ * @param {{ search: string }} lieu
+ */
+export function jourDemande(lieu) {
+  const j = new URLSearchParams(lieu.search).get('jour');
+  return j && /^\d{4}-\d{2}-\d{2}$/.test(j) && !Number.isNaN(Date.parse(j)) ? j : null;
+}
+
+/**
  * @typedef {{ texte: string, points: string[] }} BlocDeTaches
  * @typedef {{
  *   code: string, intitule: string, niveauCcn: string, sousNiveau: string | null,
@@ -24,7 +50,11 @@ export function urlDuFlux(lieu) {
  *   diplomes: string[] | null, reprend: string | null, taches: BlocDeTaches[]
  * }} Niveau
  * @typedef {{ titre: string, cle: string, niveaux: Niveau[] }} Metier
- * @typedef {{ source: 'sirh' | 'secours', jour: string | null, smicHoraire: number, metiers: Metier[] }} Grille
+ * @typedef {{
+ *   source: 'sirh' | 'secours', jour: string | null, enVigueurAu: string, simulee: boolean,
+ *   smicHoraire: number, smicFutur: number | null, dateEffetSmicFutur: string | null,
+ *   metiers: Metier[]
+ * }} Grille
  */
 
 /**
@@ -57,26 +87,60 @@ function blocDeTaches(bloc) {
   return { texte: typeof b.texte === 'string' ? b.texte : '', points };
 }
 
-/** @param {Date} d */
-const jourLocal = (d) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/**
+ * Taux d'un niveau à la date `jour`, puis sa prochaine valeur différente si une date d'effet
+ * (du niveau ou du SMIC) reste à venir. Règle : jamais sous le SMIC en vigueur à cette date.
+ * @param {{ taux: number, futur: number | null, dateFutur: string | null }} niveau
+ * @param {{ taux: number, futur: number | null, dateFutur: string | null }} smic
+ * @param {string} jour
+ */
+function tauxEtProchain(niveau, smic, jour) {
+  /** @param {{ taux: number, futur: number | null, dateFutur: string | null }} x @param {string} d */
+  const a = (x, d) =>
+    x.futur !== null && x.dateFutur !== null && x.dateFutur <= d ? x.futur : x.taux;
+  /** @param {string} d */
+  const tauxAu = (d) => Math.max(a(niveau, d), a(smic, d));
+  const taux = tauxAu(jour);
+  const dates = [niveau.dateFutur, smic.dateFutur].filter((d) => d !== null && d > jour).sort();
+  for (const d of /** @type {string[]} */ (dates)) {
+    const t = tauxAu(d);
+    if (t !== taux) return { taux, tauxFutur: t, dateEffetFutur: d };
+  }
+  return { taux, tauxFutur: null, dateEffetFutur: null };
+}
+
+/**
+ * Valeur prévue (taux + date) lue dans le flux, ou rien.
+ * @param {unknown} futur
+ * @param {unknown} date
+ */
+const prevu = (futur, date) =>
+  estTaux(futur) && estTexte(date) && /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? { futur, dateFutur: date }
+    : { futur: null, dateFutur: null };
 
 /**
  * Adapte une réponse du flux du SIRH en grille de l'app. Lève une erreur si la réponse n'a pas
  * la forme du contrat (jour, SMIC, au moins un métier dont chaque niveau a un code et un taux).
- * Une grille gardée hors ligne dont la prochaine date d'effet est passée prend le taux de cette date.
+ * Les taux sont ceux en vigueur le jour `aujourdhui` : une grille gardée hors ligne dont une
+ * date d'effet (d'un niveau ou du SMIC) est passée prend la valeur de cette date.
+ * Un flux qui n'annonce pas de SMIC à venir prend `smicConnu` (config.js) si sa date d'effet
+ * suit le jour du flux : un flux gardé hors ligne avant une hausse du SMIC la suit quand même.
  * @param {unknown} flux
- * @param {string} [aujourdhui] jour local AAAA-MM-JJ (par défaut, celui de l'appareil)
+ * @param {string} [aujourdhui] jour AAAA-MM-JJ à Paris (par défaut, celui de l'horloge de l'appareil)
+ * @param {{ smicHoraireFutur: number | null, dateEffetSmicFutur: string | null }} [smicConnu]
  * @returns {Grille}
  */
-export function grilleDepuisFlux(flux, aujourdhui = jourLocal(new Date())) {
-  const f = /** @type {{ jour?: unknown, smic_horaire?: unknown, metiers?: unknown }} */ (
-    flux ?? {}
-  );
+export function grilleDepuisFlux(flux, aujourdhui = jourDeParis(new Date()), smicConnu) {
+  const f = /** @type {Record<string, unknown>} */ (flux ?? {});
   if (!estTexte(f.jour) || !estTaux(f.smic_horaire) || !Array.isArray(f.metiers)) {
     throw new Error('Flux des métiers et niveaux : jour, SMIC ou métiers absents');
   }
-  const smicHoraire = f.smic_horaire;
+  const annonce = prevu(f.smic_horaire_futur, f.date_effet_smic_futur);
+  const connu = prevu(smicConnu?.smicHoraireFutur, smicConnu?.dateEffetSmicFutur);
+  const parConfig = annonce.futur === null && connu.dateFutur !== null && connu.dateFutur > f.jour;
+  const smic = { taux: f.smic_horaire, ...(parConfig ? connu : annonce) };
+  const smicDuJour = tauxEtProchain(smic, smic, aujourdhui);
   /** @type {Metier[]} */
   const metiers = f.metiers.map((m) => {
     const metier = /** @type {{ titre?: unknown, niveaux?: unknown }} */ (m ?? {});
@@ -89,19 +153,17 @@ export function grilleDepuisFlux(flux, aujourdhui = jourLocal(new Date())) {
       if (!estTexte(x.code) || !estTexte(x.intitule) || !estTaux(x.taux_minimum)) {
         throw new Error('Flux des métiers et niveaux : niveau sans code, intitulé ou taux');
       }
-      const aVenir = estTaux(x.taux_futur) && estTexte(x.date_effet_futur);
-      const echu = aVenir && /** @type {string} */ (x.date_effet_futur) <= aujourdhui;
-      const futur = aVenir && !echu;
-      const courant = echu ? /** @type {number} */ (x.taux_futur) : x.taux_minimum;
+      const t = tauxEtProchain(
+        { taux: x.taux_minimum, ...prevu(x.taux_futur, x.date_effet_futur) },
+        smic,
+        aujourdhui
+      );
       return {
         code: x.code,
         intitule: x.intitule,
         niveauCcn: typeof x.niveau_ccn === 'string' ? x.niveau_ccn : '',
         sousNiveau: estTexte(x.sous_niveau) ? x.sous_niveau : null,
-        // Le SIRH ne publie jamais un minimum sous le SMIC ; on le garantit aussi ici.
-        taux: Math.max(courant, smicHoraire),
-        tauxFutur: futur ? /** @type {number} */ (x.taux_futur) : null,
-        dateEffetFutur: futur ? /** @type {string} */ (x.date_effet_futur) : null,
+        ...t,
         diplomes: Array.isArray(x.diplomes) ? x.diplomes.filter(estTexte) : null,
         reprend: estTexte(x.reprend) ? x.reprend : null,
         taches: Array.isArray(x.taches) ? x.taches.map(blocDeTaches) : [],
@@ -110,79 +172,103 @@ export function grilleDepuisFlux(flux, aujourdhui = jourLocal(new Date())) {
     return { titre: metier.titre, cle: cleDuMetier(niveaux[0].code), niveaux };
   });
   if (metiers.length === 0) throw new Error('Flux des métiers et niveaux : aucun métier');
-  return { source: 'sirh', jour: f.jour, smicHoraire, metiers };
+  return {
+    source: 'sirh',
+    jour: f.jour,
+    enVigueurAu: aujourdhui,
+    simulee: false,
+    smicHoraire: smicDuJour.taux,
+    smicFutur: smicDuJour.tauxFutur,
+    dateEffetSmicFutur: smicDuJour.dateEffetFutur,
+    metiers,
+  };
 }
 
 /**
- * Dernier secours : la grille écrite dans config.js (SMIC + suppléments), sans tâches.
- * @param {{ smicHoraire: number, tauxGE3: number, tauxAV3: number,
- *   bonusConfirme: number, bonusExpert: number, bonusReferent: number }} g
+ * @typedef {{ smicHoraire: number, smicHoraireFutur: number | null, dateEffetSmicFutur: string | null,
+ *   minimaConventionnels: Record<'AM1' | 'AM2' | 'GE2' | 'GE3' | 'AV2' | 'AV3', number>,
+ *   bonusConfirme: number, bonusExpert: number, bonusReferent: number }} GrilleDeConfig
+ */
+
+/**
+ * Dernier secours : la grille écrite dans config.js, sans tâches. Même règle que le SIRH :
+ * minimum conventionnel plus supplément du palier, relevé au SMIC en vigueur quand il le dépasse.
+ * @param {GrilleDeConfig} g
+ * @param {string} [aujourdhui] jour AAAA-MM-JJ à Paris
  * @returns {Grille}
  */
-export function grilleDeSecours(g) {
+export function grilleDeSecours(g, aujourdhui = jourDeParis(new Date())) {
+  const smic = { taux: g.smicHoraire, ...prevu(g.smicHoraireFutur, g.dateEffetSmicFutur) };
+  const smicDuJour = tauxEtProchain(smic, smic, aujourdhui);
   /**
    * @param {string} code
    * @param {string} intitule
    * @param {string | null} sousNiveau
-   * @param {number} taux
+   * @param {number} minimum
    * @returns {Niveau}
    */
-  const niveau = (code, intitule, sousNiveau, taux) => ({
+  const niveau = (code, intitule, sousNiveau, minimum) => ({
     code,
     intitule,
     niveauCcn: '',
     sousNiveau,
-    taux: Math.max(taux, g.smicHoraire),
-    tauxFutur: null,
-    dateEffetFutur: null,
+    ...tauxEtProchain({ taux: minimum, futur: null, dateFutur: null }, smic, aujourdhui),
     diplomes: null,
     reprend: null,
     taches: [],
   });
   /**
-   * @param {string} base
+   * @param {'AM1' | 'AM2' | 'GE2' | 'GE3' | 'AV2' | 'AV3'} base
    * @param {string} titre
-   * @param {number} taux
    * @param {Array<'Confirmé' | 'Expert' | 'Référent'>} paliers
    */
-  const paliers = (base, titre, taux, paliers) => {
+  const paliers = (base, titre, paliers) => {
+    const minimum = g.minimaConventionnels[base];
     const bonus = { Confirmé: g.bonusConfirme, Expert: g.bonusExpert, Référent: g.bonusReferent };
     const suffixe = { Confirmé: 'CONFIRME', Expert: 'EXPERT', Référent: 'REFERENT' };
     return [
-      niveau(base, `${titre} ${base.slice(-1)}`, null, taux),
+      niveau(base, `${titre} ${base.slice(-1)}`, null, minimum),
       ...paliers.map((p) =>
-        niveau(`${base}_${suffixe[p]}`, `${titre} ${base.slice(-1)} - ${p}`, p, taux + bonus[p])
+        niveau(
+          `${base}_${suffixe[p]}`,
+          `${titre} ${base.slice(-1)} - ${p}`,
+          p,
+          Math.round((minimum + bonus[p]) * 100) / 100
+        )
       ),
     ];
   };
   return {
     source: 'secours',
     jour: null,
-    smicHoraire: g.smicHoraire,
+    enVigueurAu: aujourdhui,
+    simulee: false,
+    smicHoraire: smicDuJour.taux,
+    smicFutur: smicDuJour.tauxFutur,
+    dateEffetSmicFutur: smicDuJour.dateEffetFutur,
     metiers: [
       {
         titre: 'Assistant(e) ménager(ère)',
         cle: 'am',
-        niveaux: paliers('AM2', 'Assistant(e) ménager(ère)', g.smicHoraire, [
-          'Confirmé',
-          'Expert',
-          'Référent',
-        ]),
+        niveaux: [
+          ...paliers('AM1', 'Assistant(e) ménager(ère)', []),
+          ...paliers('AM2', 'Assistant(e) ménager(ère)', ['Confirmé', 'Expert', 'Référent']),
+        ],
       },
       {
         titre: "Garde d'enfant(s)",
         cle: 'ge',
         niveaux: [
-          ...paliers('GE2', "Garde d'enfant(s)", g.smicHoraire, []),
-          ...paliers('GE3', "Garde d'enfant(s)", g.tauxGE3, ['Confirmé', 'Expert']),
+          ...paliers('GE2', "Garde d'enfant(s)", []),
+          ...paliers('GE3', "Garde d'enfant(s)", ['Confirmé', 'Expert']),
         ],
       },
       {
         titre: 'Assistant(e) de vie',
         cle: 'av',
         niveaux: [
-          ...paliers('AV2', 'Assistant(e) de vie', g.smicHoraire, []),
-          ...paliers('AV3', 'Assistant(e) de vie', g.tauxAV3, ['Confirmé', 'Expert', 'Référent']),
+          ...paliers('AV2', 'Assistant(e) de vie', []),
+          ...paliers('AV3', 'Assistant(e) de vie', ['Confirmé', 'Expert', 'Référent']),
         ],
       },
     ],
@@ -212,22 +298,25 @@ export function postesDuSimulateur(grille) {
 /**
  * Lit le flux du SIRH ; en cas d'échec (réseau, délai, réponse non conforme), la grille de secours.
  * Hors ligne, le service worker répond avec la dernière réponse reçue.
- * @param {{ smicHoraire: number, tauxGE3: number, tauxAV3: number,
- *   bonusConfirme: number, bonusExpert: number, bonusReferent: number }} secours
- * @param {{ url?: string, fetchFn?: typeof fetch, delaiMs?: number }} [options]
+ * `jour` force la date des taux (simulation par `?jour=`) ; sans lui, le jour de Paris.
+ * @param {GrilleDeConfig} secours
+ * @param {{ url?: string, fetchFn?: typeof fetch, delaiMs?: number, jour?: string | null }} [options]
  * @returns {Promise<Grille>}
  */
 export async function chargerGrille(secours, options = {}) {
-  const { url = FLUX_GRILLE_URL, fetchFn = fetch, delaiMs = 8000 } = options;
+  const { url = FLUX_GRILLE_URL, fetchFn = fetch, delaiMs = 8000, jour = null } = options;
+  const aujourdhui = jour ?? jourDeParis(new Date());
+  /** @param {Grille} g */
+  const marquer = (g) => ({ ...g, simulee: jour !== null });
   const controle = new AbortController();
   const minuteur = setTimeout(() => controle.abort(), delaiMs);
   try {
     const reponse = await fetchFn(url, { signal: controle.signal });
     if (!reponse.ok) throw new Error(`Flux des métiers et niveaux : HTTP ${reponse.status}`);
-    return grilleDepuisFlux(await reponse.json());
+    return marquer(grilleDepuisFlux(await reponse.json(), aujourdhui, secours));
   } catch (err) {
     console.warn('Grille du SIRH indisponible, grille de config.js utilisée :', err);
-    return grilleDeSecours(secours);
+    return marquer(grilleDeSecours(secours, aujourdhui));
   } finally {
     clearTimeout(minuteur);
   }

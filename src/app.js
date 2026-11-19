@@ -9,7 +9,7 @@ import { initSalaryFilter } from './salary-filter.js';
 import { initAutoReload } from './auto-reload.js';
 import { registerServiceWorker } from './sw-register.js';
 import { GRILLE_SALARIALE, VOITURE_DE_SERVICE } from '../config.js';
-import { chargerGrille, urlDuFlux } from './grille-sirh.js';
+import { chargerGrille, jourDemande, urlDuFlux } from './grille-sirh.js';
 import { afficherGrille } from './grille-rendu.js';
 
 // Séquence d'initialisation asynchrone (inject est async car fetch)
@@ -28,7 +28,7 @@ async function init() {
     applyConfig();
 
     // 4 bis. Grille salariale lue dans le SIRH (sans bloquer la suite)
-    chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) })
+    chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location), jour: jourDemande(window.location) })
         .then(grille => afficherGrille(grille, VOITURE_DE_SERVICE))
         .catch(err => console.error('Erreur grille salariale :', err));
 

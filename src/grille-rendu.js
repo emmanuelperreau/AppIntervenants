@@ -168,10 +168,15 @@ export function afficherGrille(grille, voituresDeService) {
   }
 
   if (source) {
-    source.textContent =
-      grille.source === 'sirh' && grille.jour
-        ? `Taux horaires bruts minimum, grille du SIRH au ${formatDate(grille.jour)}.`
-        : "Taux horaires bruts minimum indicatifs : la grille du SIRH n'a pas pu être lue.";
+    const lue = grille.source === 'sirh' && grille.jour;
+    const base = lue
+      ? grille.enVigueurAu > /** @type {string} */ (grille.jour)
+        ? `Taux horaires bruts minimum en vigueur le ${formatDate(grille.enVigueurAu)}, grille du SIRH lue le ${formatDate(/** @type {string} */ (grille.jour))}.`
+        : `Taux horaires bruts minimum, grille du SIRH au ${formatDate(/** @type {string} */ (grille.jour))}.`
+      : `Taux horaires bruts minimum indicatifs au ${formatDate(grille.enVigueurAu)} : la grille du SIRH n'a pas pu être lue.`;
+    source.textContent = grille.simulee
+      ? `Simulation au ${formatDate(grille.enVigueurAu)}. ${base}`
+      : base;
     source.classList.toggle('grille-source-secours', grille.source !== 'sirh');
   }
 }

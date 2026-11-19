@@ -7,6 +7,8 @@ import {
   cleDuMetier,
   grilleDeSecours,
   grilleDepuisFlux,
+  jourDemande,
+  jourDeParis,
   postesDuSimulateur,
 } from './grille-sirh.js';
 
@@ -152,31 +154,165 @@ describe('chargerGrille', () => {
 });
 
 describe('grilleDeSecours', () => {
-  it('reprend les taux de config.js : SMIC et suppléments', () => {
-    const g = GRILLE_SALARIALE;
-    const postes = postesDuSimulateur(grilleDeSecours(g));
-    expect(postes.map((p) => p.label)).toEqual([
-      'AM2',
-      'AM2 Confirmé',
-      'AM2 Expert',
-      'AM2 Référent',
-      'GE2',
-      'GE3',
-      'GE3 Confirmé',
-      'GE3 Expert',
-      'AV2',
-      'AV3',
-      'AV3 Confirmé',
-      'AV3 Expert',
-      'AV3 Référent',
-    ]);
-    expect(postes[1].rate).toBeCloseTo(g.smicHoraire + g.bonusConfirme);
-    expect(postes[12].rate).toBeCloseTo(g.tauxAV3 + g.bonusReferent);
-  });
-
-  it('range chaque niveau sous la clé de son métier', () => {
-    for (const m of grilleDeSecours(GRILLE_SALARIALE).metiers) {
+  it('range chaque niveau sous la clé de son métier, avec les 14 niveaux du SIRH', () => {
+    const grille = grilleDeSecours(GRILLE_SALARIALE, '2026-11-30');
+    expect(grille.metiers.flatMap((m) => m.niveaux.map((n) => n.code))).toEqual(
+      Object.keys(GRILLE_DU_01_12)
+    );
+    for (const m of grille.metiers) {
       for (const n of m.niveaux) expect(cleDuMetier(n.code)).toBe(m.cle);
     }
+  });
+});
+
+// Grille au 01/12/2026 (SMIC estimé à 12,51 €) : minimum conventionnel + supplément du palier,
+// relevé au SMIC quand il le dépasse (règle d'Emmanuel, 19/11/2026).
+const GRILLE_DU_01_12 = {
+  AM1: 12.51,
+  AM2: 12.51,
+  AM2_CONFIRME: 12.51,
+  AM2_EXPERT: 12.6,
+  AM2_REFERENT: 12.7,
+  GE2: 12.51,
+  GE3: 12.51,
+  GE3_CONFIRME: 12.57,
+  GE3_EXPERT: 12.67,
+  AV2: 12.51,
+  AV3: 12.75,
+  AV3_CONFIRME: 12.85,
+  AV3_EXPERT: 12.95,
+  AV3_REFERENT: 13.05,
+};
+// Grille du SIRH en vigueur au 19/11/2026 (SMIC 12,31 €).
+const GRILLE_DU_19_11 = {
+  AM1: 12.31,
+  AM2: 12.4,
+  AM2_CONFIRME: 12.5,
+  AM2_EXPERT: 12.6,
+  AM2_REFERENT: 12.7,
+  GE2: 12.4,
+  GE3: 12.47,
+  GE3_CONFIRME: 12.57,
+  GE3_EXPERT: 12.67,
+  AV2: 12.47,
+  AV3: 12.75,
+  AV3_CONFIRME: 12.85,
+  AV3_EXPERT: 12.95,
+  AV3_REFERENT: 13.05,
+};
+
+/** @param {import('./grille-sirh.js').Grille} g */
+const tauxParCode = (g) =>
+  Object.fromEntries(g.metiers.flatMap((m) => m.niveaux).map((n) => [n.code, n.taux]));
+
+/** Flux tel que le SIRH le sert le 30/11/2026 : grille du jour, grille du 01/12 à venir. */
+function fluxDuTrenteNovembre() {
+  const flux = structuredClone(EXEMPLE);
+  flux.jour = '2026-11-30';
+  flux.smic_horaire = 12.31;
+  flux.smic_horaire_futur = 12.51;
+  flux.date_effet_smic_futur = '2026-12-01';
+  for (const m of flux.metiers) {
+    for (const n of m.niveaux) {
+      n.taux_minimum = /** @type {Record<string, number>} */ (GRILLE_DU_19_11)[n.code];
+      n.taux_futur = /** @type {Record<string, number>} */ (GRILLE_DU_01_12)[n.code];
+      n.date_effet_futur = '2026-12-01';
+    }
+  }
+  return flux;
+}
+
+describe('bascule de la grille le 01/12/2026', () => {
+  it("le jour change à minuit heure de Paris, quel que soit le fuseau de l'appareil", () => {
+    expect(jourDeParis(new Date('2026-11-30T22:59:59Z'))).toBe('2026-11-30');
+    expect(jourDeParis(new Date('2026-11-30T23:00:00Z'))).toBe('2026-12-01');
+  });
+
+  it('flux gardé : la veille, la grille actuelle et la hausse annoncée ; le jour même, la nouvelle', () => {
+    const veille = grilleDepuisFlux(fluxDuTrenteNovembre(), '2026-11-30');
+    expect(tauxParCode(veille)).toEqual(GRILLE_DU_19_11);
+    expect(veille.smicHoraire).toBe(12.31);
+    expect([veille.smicFutur, veille.dateEffetSmicFutur]).toEqual([12.51, '2026-12-01']);
+    const am2 = veille.metiers[0].niveaux[1];
+    expect([am2.tauxFutur, am2.dateEffetFutur]).toEqual([12.51, '2026-12-01']);
+
+    const jourJ = grilleDepuisFlux(fluxDuTrenteNovembre(), '2026-12-01');
+    expect(tauxParCode(jourJ)).toEqual(GRILLE_DU_01_12);
+    expect(jourJ.smicHoraire).toBe(12.51);
+    expect(jourJ.smicFutur).toBeNull();
+    expect(jourJ.metiers.flatMap((m) => m.niveaux).every((n) => n.tauxFutur === null)).toBe(true);
+  });
+
+  it('flux gardé qui ne porte que le SMIC à venir : le jour même, chaque niveau est relevé au SMIC', () => {
+    const flux = fluxDuTrenteNovembre();
+    for (const m of flux.metiers) for (const n of m.niveaux) delete n.taux_futur;
+    expect(tauxParCode(grilleDepuisFlux(flux, '2026-12-01'))).toEqual(GRILLE_DU_01_12);
+  });
+
+  it("flux gardé d'avant l'annonce, sans grille à venir : le jour même, le SMIC de config.js relève les niveaux", () => {
+    const flux = structuredClone(EXEMPLE);
+    flux.jour = '2026-11-19';
+    for (const m of flux.metiers) {
+      for (const n of m.niveaux) {
+        n.taux_minimum = /** @type {Record<string, number>} */ (GRILLE_DU_19_11)[n.code];
+        delete n.taux_futur;
+        delete n.date_effet_futur;
+      }
+    }
+    expect(tauxParCode(grilleDepuisFlux(flux, '2026-11-30', GRILLE_SALARIALE))).toEqual(
+      GRILLE_DU_19_11
+    );
+    const jourJ = grilleDepuisFlux(flux, '2026-12-01', GRILLE_SALARIALE);
+    expect(tauxParCode(jourJ)).toEqual(GRILLE_DU_01_12);
+    expect(jourJ.smicHoraire).toBe(12.51);
+    // Un flux servi après la hausse porte déjà le SMIC du jour : config.js ne s'en mêle pas.
+    const servi = { ...structuredClone(flux), jour: '2026-12-01', smic_horaire: 12.51 };
+    expect(grilleDepuisFlux(servi, '2026-12-02', GRILLE_SALARIALE).smicHoraire).toBe(12.51);
+  });
+
+  it('secours de config.js : la veille, la grille actuelle ; le jour même, celle du 01/12', () => {
+    const veille = grilleDeSecours(GRILLE_SALARIALE, '2026-11-30');
+    expect(tauxParCode(veille)).toEqual(GRILLE_DU_19_11);
+    expect(veille.smicHoraire).toBe(12.31);
+    expect([veille.smicFutur, veille.dateEffetSmicFutur]).toEqual([12.51, '2026-12-01']);
+    const jourJ = grilleDeSecours(GRILLE_SALARIALE, '2026-12-01');
+    expect(tauxParCode(jourJ)).toEqual(GRILLE_DU_01_12);
+    expect(jourJ.smicHoraire).toBe(12.51);
+  });
+
+  it("sans date demandée, chargerGrille prend le jour de Paris de l'horloge de l'appareil", async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      vi.setSystemTime(new Date('2026-11-30T22:59:59Z'));
+      const veille = await chargerGrille(GRILLE_SALARIALE, {
+        fetchFn: repondre(fluxDuTrenteNovembre()),
+      });
+      expect(veille.smicHoraire).toBe(12.31);
+      vi.setSystemTime(new Date('2026-11-30T23:00:00Z'));
+      const jourJ = await chargerGrille(GRILLE_SALARIALE, {
+        fetchFn: repondre(fluxDuTrenteNovembre()),
+      });
+      expect(tauxParCode(jourJ)).toEqual(GRILLE_DU_01_12);
+      expect(jourJ.simulee).toBe(false);
+      const horsLigne = await chargerGrille(GRILLE_SALARIALE, { fetchFn: repondre({}, 503) });
+      expect(tauxParCode(horsLigne)).toEqual(GRILLE_DU_01_12);
+    } finally {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('une date demandée par ?jour= simule la grille de ce jour et le signale', async () => {
+    expect(jourDemande({ search: '?jour=2026-12-01' })).toBe('2026-12-01');
+    expect(jourDemande({ search: '?jour=demain' })).toBeNull();
+    expect(jourDemande({ search: '' })).toBeNull();
+    const g = await chargerGrille(GRILLE_SALARIALE, {
+      fetchFn: repondre(fluxDuTrenteNovembre()),
+      jour: '2026-12-01',
+    });
+    expect(g.simulee).toBe(true);
+    expect(g.enVigueurAu).toBe('2026-12-01');
+    expect(tauxParCode(g)).toEqual(GRILLE_DU_01_12);
   });
 });

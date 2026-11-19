@@ -2,13 +2,22 @@
 
 // GRILLE SALARIALE COMMUNE
 // Les taux par niveau et le SMIC viennent du SIRH (flux FLUX_GRILLE_URL de src/grille-sirh.js,
-// règle GUI-06 du SIRH). Les six valeurs ci-dessous ne servent qu'en dernier secours, quand
-// le SIRH n'a jamais répondu sur cet appareil. Le reste (km, titres, chèques, parrainage,
-// ancienneté, carburant) n'est publié que par ce fichier.
+// règle GUI-06 du SIRH). Les valeurs marquées « Secours » ne servent qu'en dernier recours, quand
+// le SIRH n'a jamais répondu sur cet appareil : même règle que le SIRH, minimum conventionnel
+// plus supplément du palier, relevé au SMIC en vigueur (à minuit heure de Paris le jour d'effet).
+// Le reste (km, titres, chèques, parrainage, ancienneté, carburant) n'est publié que par ce fichier.
 export const GRILLE_SALARIALE = {
-    smicHoraire: 12.31,             // Secours : SMIC horaire brut (base AM2/GE2/AV2)
-    tauxGE3: 12.31,                 // Secours : taux horaire GE3
-    tauxAV3: 12.31,                 // Secours : taux horaire AV3
+    smicHoraire: 12.31,             // Secours : SMIC horaire brut en vigueur
+    smicHoraireFutur: 12.51,        // Secours : prochain SMIC horaire brut (null si aucun connu)
+    dateEffetSmicFutur: '2026-12-01', // Secours : date d'effet du prochain SMIC (AAAA-MM-JJ)
+    minimaConventionnels: {         // Secours : minimum conventionnel du niveau, avant supplément
+        AM1: 12.31,
+        AM2: 12.40,
+        GE2: 12.40,
+        GE3: 12.47,
+        AV2: 12.47,
+        AV3: 12.75
+    },
     bonusConfirme: 0.10,            // Secours : supplément Confirmé
     bonusExpert: 0.20,              // Secours : supplément Expert
     bonusReferent: 0.30,            // Secours : supplément Référent

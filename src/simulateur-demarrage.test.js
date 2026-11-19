@@ -186,4 +186,31 @@ describe('démarrage du simulateur', () => {
     expect(affiche, 'une option du sélecteur est affichée').toBeDefined();
     expect(affiche.textContent).toBe(`GE2 (${page['input-rate'].value} €)`);
   });
+
+  it('le 01/12 à minuit heure de Paris, SIRH muet : le simulateur prend le SMIC de config.js du jour', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date('2026-11-30T22:59:59Z'));
+      let page = installerPage(() => new Promise(() => {}));
+      await import('./simulateur.js');
+      expect(page['input-rate'].value).toBe('12.31');
+      vi.resetModules();
+      vi.setSystemTime(new Date('2026-11-30T23:00:00Z'));
+      page = installerPage(() => new Promise(() => {}));
+      await import('./simulateur.js');
+      expect(page['input-rate'].value).toBe('12.51');
+      expect(page['input-poste'].options[0].textContent).toBe('AM1 (12.51 €)');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('?jour=2026-12-01 : taux et SMIC du 01/12, et la simulation est signalée', async () => {
+    const page = installerPage(() => new Promise(() => {}));
+    vi.stubGlobal('window', {
+      location: { hostname: 'o2loches.serviam.app', search: '?agence=loches&jour=2026-12-01' },
+    });
+    await import('./simulateur.js');
+    expect(page['input-rate'].value).toBe('12.51');
+  });
 });

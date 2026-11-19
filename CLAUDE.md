@@ -13,6 +13,8 @@ Projet conforme au CLAUDE.md global : HTML / CSS minimaliste écrits main, JS Va
 ## Grille salariale
 Les taux par niveau, le SMIC, les diplômes et les tâches viennent du flux public du SIRH `https://sirh.serviam.app/metiers-niveaux.json` (règle GUI-06 du SIRH, PR emmanuelperreau/sirh-o2#2257), lu par `src/grille-sirh.js` : réseau d'abord, dernière réponse gardée par `sw.js`, puis `GRILLE_SALARIALE` de `config.js` en dernier secours. Un changement de grille se fait dans le SIRH, jamais ici. `config.js` garde ce que le SIRH ne publie pas (km, titres, chèques, parrainage, ancienneté, carburant, voiture de service). En local, `?flux=./src/flux-metiers-niveaux.exemple.json` lit l'exemple (le CORS du SIRH n'ouvre pas localhost).
 
+Les taux affichés sont ceux du jour de Paris de l'horloge de l'appareil : une grille ou un SMIC à venir (`taux_futur` + `date_effet_futur` par niveau, `smic_horaire_futur` + `date_effet_smic_futur` à la racine) s'applique dès minuit heure de Paris le jour d'effet, même hors ligne sur un flux gardé. Le secours de `config.js` suit la même règle (minimum conventionnel + supplément, relevé au SMIC) et porte le prochain SMIC connu avec sa date : à tenir à jour à chaque hausse annoncée. `?jour=AAAA-MM-JJ` simule une date (signalé à l'écran).
+
 ## Exception Node, limitée aux tests et au build CI
 Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker, grille du SIRH et son repli hors ligne) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh` et à `scripts/check-links.js` (job `links`, étape `Check Links`).
 
