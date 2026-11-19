@@ -14,9 +14,13 @@ import {
     calculateTotalMoyen,
     calculateCoutEmployeur
 } from './calculator.js';
+import { chargerGrille, postesDuSimulateur, urlDuFlux } from './grille-sirh.js';
+
+// Grille du SIRH (taux par niveau et SMIC), config.js en dernier secours
+const GRILLE = await chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) });
 
 // CONSTANTES depuis GRILLE_SALARIALE
-const SMIC_HORAIRE         = GRILLE_SALARIALE.smicHoraire;
+const SMIC_HORAIRE         = GRILLE.smicHoraire;
 const KM_RATE              = GRILLE_SALARIALE.kmRate;
 const TICKET_EMPLOYEE_SHARE = GRILLE_SALARIALE.ticketEmployeeShare;
 const PRIME_CARBURANT_MAX  = GRILLE_SALARIALE.primeCarburantMax;
@@ -24,22 +28,8 @@ const CHEQUES_CADEAUX      = GRILLE_SALARIALE.chequesCadeaux;
 const CHEQUES_VACANCES     = GRILLE_SALARIALE.chequesVacancesEmployeur;
 const PRIME_ANCIENNETE     = GRILLE_SALARIALE.primeAnciennete;
 
-// POSTES
-const POSTES = [
-    { label: 'AM2',          rate: GRILLE_SALARIALE.smicHoraire },
-    { label: 'AM2 Confirmé', rate: GRILLE_SALARIALE.smicHoraire + GRILLE_SALARIALE.bonusConfirme },
-    { label: 'AM2 Expert',   rate: GRILLE_SALARIALE.smicHoraire + GRILLE_SALARIALE.bonusExpert },
-    { label: 'AM2 Référent', rate: GRILLE_SALARIALE.smicHoraire + GRILLE_SALARIALE.bonusReferent },
-    { label: 'GE2',          rate: GRILLE_SALARIALE.smicHoraire },
-    { label: 'GE3',          rate: GRILLE_SALARIALE.tauxGE3 },
-    { label: 'GE3 Confirmé', rate: GRILLE_SALARIALE.tauxGE3 + GRILLE_SALARIALE.bonusConfirme },
-    { label: 'GE3 Expert',   rate: GRILLE_SALARIALE.tauxGE3 + GRILLE_SALARIALE.bonusExpert },
-    { label: 'AV2',          rate: GRILLE_SALARIALE.smicHoraire },
-    { label: 'AV3',          rate: GRILLE_SALARIALE.tauxAV3 },
-    { label: 'AV3 Confirmé', rate: GRILLE_SALARIALE.tauxAV3 + GRILLE_SALARIALE.bonusConfirme },
-    { label: 'AV3 Expert',   rate: GRILLE_SALARIALE.tauxAV3 + GRILLE_SALARIALE.bonusExpert },
-    { label: 'AV3 Référent', rate: GRILLE_SALARIALE.tauxAV3 + GRILLE_SALARIALE.bonusReferent },
-];
+// POSTES : un par niveau de la grille
+const POSTES = postesDuSimulateur(GRILLE);
 
 // ÉLÉMENTS
 const inputs = {

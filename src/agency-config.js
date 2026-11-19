@@ -93,32 +93,8 @@ export function applyConfig() {
     const agEmailText = document.getElementById('contact-agency-email-text');
     if (agEmailText) agEmailText.textContent = config.contacts.agence.email;
 
-    // Grille salariale
+    // Grille salariale : taux par niveau lus dans le flux du SIRH (src/grille-rendu.js)
     const g = GRILLE_SALARIALE;
-    /** @param {number} v */
-    const fmt = v => v.toFixed(2).replace('.', ',') + ' €';
-    /** @param {number} v */
-    const fmtBonus = v => '+ ' + v.toFixed(2).replace('.', ',') + ' €';
-
-    const prices = {
-        'price-am2':          fmt(g.smicHoraire),
-        'price-am2-confirme': fmtBonus(g.bonusConfirme),
-        'price-am2-expert':   fmtBonus(g.bonusExpert),
-        'price-am2-referent': fmtBonus(g.bonusReferent),
-        'price-ge2':          fmt(g.smicHoraire),
-        'price-ge3':          fmt(g.tauxGE3),
-        'price-ge3-confirme': fmtBonus(g.bonusConfirme),
-        'price-ge3-expert':   fmtBonus(g.bonusExpert),
-        'price-av2':          fmt(g.smicHoraire),
-        'price-av3':          fmt(g.tauxAV3),
-        'price-av3-confirme': fmtBonus(g.bonusConfirme),
-        'price-av3-expert':   fmtBonus(g.bonusExpert),
-        'price-av3-referent': fmtBonus(g.bonusReferent),
-    };
-    for (const [id, text] of Object.entries(prices)) {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
-    }
 
     // Valeurs dynamiques depuis GRILLE_SALARIALE
     const dynamicValues = {

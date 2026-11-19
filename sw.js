@@ -38,6 +38,8 @@ const PRECACHE_URLS = [
     './src/content.js',
     './src/calculator.js',
     './src/simulateur.js',
+    './src/grille-sirh.js',
+    './src/grille-rendu.js',
     './src/templates/inject.js',
     './src/templates/tab-home.html',
     './src/templates/tab-daily.html',
@@ -63,7 +65,7 @@ self.addEventListener('activate', event => {
         caches.keys().then(keys =>
             Promise.all(
                 keys
-                    .filter(key => key !== CACHE_NAME)
+                    .filter(key => key !== CACHE_NAME && key !== FLUX_CACHE)
                     .map(key => caches.delete(key))
             )
         )
@@ -71,11 +73,40 @@ self.addEventListener('activate', event => {
     self.clients.claim();
 });
 
+// Grille des métiers et niveaux publiée par le SIRH (src/grille-sirh.js) : réseau d'abord,
+// dernière réponse reçue si le réseau échoue ou tarde. Gardée dans son propre cache, que la purge
+// d'activation épargne : une nouvelle version de l'app n'efface pas la dernière grille connue.
+const FLUX_GRILLE_URL = 'https://sirh.serviam.app/metiers-niveaux.json';
+const FLUX_CACHE = 'appintervenants-flux-sirh';
+const FLUX_DELAI_MS = 4000;
+
+function grilleReseauDabord(request) {
+    const reseau = new Promise((resolve, reject) => {
+        const minuteur = setTimeout(() => reject(new Error('délai')), FLUX_DELAI_MS);
+        fetch(request).then(reponse => {
+            clearTimeout(minuteur);
+            if (!reponse.ok) return reject(new Error('HTTP ' + reponse.status));
+            const copie = reponse.clone();
+            caches.open(FLUX_CACHE).then(cache => cache.put(FLUX_GRILLE_URL, copie));
+            resolve(reponse);
+        }, err => { clearTimeout(minuteur); reject(err); });
+    });
+    return reseau.catch(() =>
+        caches.open(FLUX_CACHE)
+            .then(cache => cache.match(FLUX_GRILLE_URL))
+            .then(enCache => enCache || Response.error())
+    );
+}
+
 // Fetch : cache-first, fallback offline.html pour les navigations
 self.addEventListener('fetch', event => {
-    // Ignorer les requêtes non-GET et les requêtes cross-origin
+    // Ignorer les requêtes non-GET et les requêtes cross-origin (sauf la grille du SIRH)
     if (event.request.method !== 'GET') return;
     const url = new URL(event.request.url);
+    if (url.origin + url.pathname === FLUX_GRILLE_URL) {
+        event.respondWith(grilleReseauDabord(event.request));
+        return;
+    }
     if (url.origin !== self.location.origin) return;
 
     event.respondWith(

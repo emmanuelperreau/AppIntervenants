@@ -8,6 +8,9 @@ import { initInstallBanner } from './install-banner.js';
 import { initSalaryFilter } from './salary-filter.js';
 import { initAutoReload } from './auto-reload.js';
 import { registerServiceWorker } from './sw-register.js';
+import { GRILLE_SALARIALE, VOITURE_DE_SERVICE } from '../config.js';
+import { chargerGrille, urlDuFlux } from './grille-sirh.js';
+import { afficherGrille } from './grille-rendu.js';
 
 // Séquence d'initialisation asynchrone (inject est async car fetch)
 async function init() {
@@ -23,6 +26,11 @@ async function init() {
 
     // 4. Configurer l'agence (met à jour textes/liens selon ?agence=)
     applyConfig();
+
+    // 4 bis. Grille salariale lue dans le SIRH (sans bloquer la suite)
+    chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) })
+        .then(grille => afficherGrille(grille, VOITURE_DE_SERVICE))
+        .catch(err => console.error('Erreur grille salariale :', err));
 
     // 5. Navigation par onglets
     initTabs();

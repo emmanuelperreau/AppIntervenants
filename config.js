@@ -1,13 +1,17 @@
 // config.js — Configuration agences et grille salariale (module ES natif)
 
-// GRILLE SALARIALE COMMUNE (modifiable ici, appliquée partout)
+// GRILLE SALARIALE COMMUNE
+// Les taux par niveau et le SMIC viennent du SIRH (https://sirh.serviam.app/metiers-niveaux.json,
+// lu par src/grille-sirh.js). Les six valeurs ci-dessous ne servent qu'en dernier secours, quand
+// le SIRH n'a jamais répondu sur cet appareil. Le reste (km, titres, chèques, parrainage,
+// ancienneté, carburant) n'est publié que par ce fichier.
 export const GRILLE_SALARIALE = {
-    smicHoraire: 12.31,             // SMIC horaire brut (base AM2/GE2/AV2)
-    tauxGE3: 12.31,                 // Taux horaire GE3 (rattrapé par le SMIC)
-    tauxAV3: 12.31,                 // Taux horaire AV3 (rattrapé par le SMIC)
-    bonusConfirme: 0.10,            // Supplément Confirmé
-    bonusExpert: 0.20,              // Supplément Expert
-    bonusReferent: 0.30,            // Supplément Référent
+    smicHoraire: 12.31,             // Secours : SMIC horaire brut (base AM2/GE2/AV2)
+    tauxGE3: 12.31,                 // Secours : taux horaire GE3
+    tauxAV3: 12.31,                 // Secours : taux horaire AV3
+    bonusConfirme: 0.10,            // Secours : supplément Confirmé
+    bonusExpert: 0.20,              // Secours : supplément Expert
+    bonusReferent: 0.30,            // Secours : supplément Référent
     kmRate: 0.45,                   // Indemnité kilométrique (EUR/km)
     primeCarburantMax: 300,         // Prime carburant annuelle max (EUR)
     ticketValue: 6.00,              // Valeur faciale titre restaurant
@@ -27,6 +31,9 @@ export const GRILLE_SALARIALE = {
         10: 0.30
     }
 };
+
+// Niveaux (codes d'emploi du SIRH) qui ont une voiture de service : le SIRH ne le publie pas.
+export const VOITURE_DE_SERVICE = ['AM2_REFERENT', 'AV3_EXPERT', 'AV3_REFERENT'];
 
 /** @type {Record<string, {name:string,telephone:{display:string,link:string,label:string},home:{gestionClesUrl:string,declarationKmsUrl:string,prospectionUrl:string},remuneration:{mutuelleName:string,mutuellePrice:string,mutuellePortailUrl:string},docs:{medecineTravail:{address:string,phoneDisplay:string,phoneLink:string},links:{avantages:string,dueSante:string,garantieSante:string,dueInteressement:string,accordTemps:string,prevoyance:string}},contacts:{agence:{phoneDisplay:string,phoneLink:string,address:string,addressLink:string,email:string}}}>} */
 export const AGENCY_CONFIGS = {

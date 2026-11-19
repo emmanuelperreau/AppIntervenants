@@ -10,8 +10,11 @@ Projet conforme au CLAUDE.md global : HTML / CSS minimaliste écrits main, JS Va
 - Déploiement : la source EST le déployé. La CI assemble `_site/` (copie de fichiers, zéro build).
 - `CACHE_VERSION` (`sw.js`) ne se bumpe JAMAIS à la main : le fichier porte `'__BUILD_VERSION__'`, que `scripts/build-site.sh` remplace par un hash du contenu de `_site/` (`scripts/sw-version.js`). Même contenu = même version (un redéploiement n'invalide rien), tout changement de fichier déployé = nouvelle version. Le build échoue si la substitution n'a pas eu lieu.
 
+## Grille salariale
+Les taux par niveau, le SMIC, les diplômes et les tâches viennent du flux public du SIRH `https://sirh.serviam.app/metiers-niveaux.json` (règle GUI-06 du SIRH, PR emmanuelperreau/sirh-o2#2257), lu par `src/grille-sirh.js` : réseau d'abord, dernière réponse gardée par `sw.js`, puis `GRILLE_SALARIALE` de `config.js` en dernier secours. Un changement de grille se fait dans le SIRH, jamais ici. `config.js` garde ce que le SIRH ne publie pas (km, titres, chèques, parrainage, ancienneté, carburant, voiture de service). En local, `?flux=./src/flux-metiers-niveaux.exemple.json` lit l'exemple (le CORS du SIRH n'ouvre pas localhost).
+
 ## Exception Node, limitée aux tests et au build CI
-Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh` et à `scripts/check-links.js` (job `links`, étape `Check Links`).
+Node sert à `vitest` + `tsc --checkJs` (tests `src/*.test.js` : calcul salaire de `src/calculator.js` annoté JSDoc, intégrité des données, version du service worker, grille du SIRH et son repli hors ligne) et, en CI, à `scripts/sw-version.js` appelé par `scripts/build-site.sh` et à `scripts/check-links.js` (job `links`, étape `Check Links`).
 
 Justification : ce module calcule des salaires. On garde la garantie « le code livré au navigateur est exactement celui couvert par les tests » (fichier unique, importé par le navigateur ET testé). C'est la seule chose que le global ne peut pas fournir pour un calcul interactif côté client.
 

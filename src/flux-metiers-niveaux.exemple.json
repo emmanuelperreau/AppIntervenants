@@ -1,0 +1,422 @@
+{
+  "jour": "2026-11-19",
+  "smic_horaire": 12.02,
+  "metiers": [
+    {
+      "titre": "Assistant(e) ménager(ère)",
+      "niveaux": [
+        {
+          "code": "AM1",
+          "intitule": "Assistant(e) ménager(ère) 1",
+          "niveau_ccn": "I",
+          "sous_niveau": null,
+          "taux_minimum": 12.02,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": null,
+          "reprend": null,
+          "taches": [
+            {
+              "texte": "",
+              "points": [
+                "Nettoyer, entretenir et désinfecter les espaces intérieurs/extérieurs, les sols, sanitaires, meubles,équipements et appareils ménagers.",
+                "Changer le linge de lit, utiliser le lave-linge selon les consignes et étendre le linge.",
+                "Repassage basique (plier et ranger le linge courant).",
+                "Cuisine simple : dresser le couvert, préparer un repas simple, laver/ranger la vaisselle et le matériel de cuisine.",
+                "Effectuer les courses à partir d'une liste définie."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AM2",
+          "intitule": "Assistant(e) ménager(ère) 2",
+          "niveau_ccn": "II",
+          "sous_niveau": null,
+          "taux_minimum": 12.02,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": null,
+          "reprend": null,
+          "taches": [
+            {
+              "texte": "",
+              "points": [
+                "Nettoyer, entretenir et désinfecter les espaces intérieurs/extérieurs, les sols, sanitaires, meubles,équipements et appareils ménagers.",
+                "Changer le linge de lit, utiliser le lave-linge selon les consignes et étendre le linge.",
+                "Repassage basique (plier et ranger le linge courant).",
+                "Cuisine simple : dresser le couvert, préparer un repas simple, laver/ranger la vaisselle et le matériel de cuisine.",
+                "Effectuer les courses à partir d'une liste définie.",
+                "Entretien avancé du linge : Trier, détacher, laver le linge délicat, utiliser sèche-linge, repassage de qualité (chemises, linge délicat), petits travaux de couture.",
+                "Gestion du domicile : Soigner les plantes, nettoyer voilages/rideaux, aspirer et désinfecter la literie.",
+                "Logistique : Gestion autonome des courses (selon budget/menus), rangement des produits, gestion pressing.",
+                "Grand nettoyage : Laver les vitres accessibles, nettoyage de fond (intérieur placards, réfrigérateurs, fours)."
+              ]
+            },
+            {
+              "texte": "Assurer la propreté des locaux (locaux administratifs, commerciaux, d'habitation) et notamment :",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Laver les vitres, les façades, les enseignes, les portes et poignées, les sols, les sanitaires, les interrupteurs, etc…",
+                "Aérer les locaux, dépoussiérer les stores, bureaux, meubles et objets meublants, des écrans et claviers informatiques,  vider les corbeilles à papier et changer les sacs.",
+                "Désinfecter les téléphones, nettoyer des appareils électroménagers (intérieurs fours à micro-ondes, réfrigérateurs, plaques...).",
+                "Vérifier, changer, fournir et approvisionner les consommables sanitaires (désodorisants, papier hygiénique...).",
+                "Vider et désinfecter des poubelles, évacuation des déchets."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AM2_CONFIRME",
+          "intitule": "Assistant(e) ménager(ère) 2 - Confirmé",
+          "niveau_ccn": "II",
+          "sous_niveau": "Confirmé",
+          "taux_minimum": 12.12,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": null,
+          "reprend": "Assistant(e) ménager(ère) 2",
+          "taches": [
+            {
+              "texte": "Le niveau confirmé implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Maîtrise parfaite de l'ensemble des tâches AM2 avec une productivité supérieure.",
+                "Capacité à organiser seul son planning de tâches sur le mois (roulement des pièces à fond).",
+                "Gestion des stocks de produits d'entretien et signalement des besoins au client.",
+                "Doublon de prestation avec de nouveaux embauchés (AM1/AM2)."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AM2_EXPERT",
+          "intitule": "Assistant(e) ménager(ère) 2 - Expert",
+          "niveau_ccn": "II",
+          "sous_niveau": "Expert",
+          "taux_minimum": 12.22,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": null,
+          "reprend": "Assistant(e) ménager(ère) 2",
+          "taches": [
+            {
+              "texte": "Le niveau expert implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Maîtrise parfaite de l'ensemble des tâches AM2 avec une productivité supérieure.",
+                "Capacité à organiser seul son planning de tâches sur le mois (roulement des pièces à fond).",
+                "Gestion des stocks de produits d'entretien et signalement des besoins au client.",
+                "Technicité : Nettoyage des vitres, façades, portes, poignées avec techniques professionnelles.",
+                "Désinfection protocolaire : Désinfection pointue des zones de contact (téléphones, interrupteurs, poignées), aération et dépoussiérage des équipements informatiques/écrans.",
+                "Matériaux : Entretien de surfaces spécifiques (marbre, argenterie, cuivres, parquets cirés).",
+                "Gestion des déchets : Tri sélectif complexe, vidage et désinfection complète des poubelles.",
+                "Formation terrain occasionnelle des nouveaux embauchés (AM1/AM2)."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AM2_REFERENT",
+          "intitule": "Assistant(e) ménager(ère) 2 - Référent",
+          "niveau_ccn": "II",
+          "sous_niveau": "Référent",
+          "taux_minimum": 12.32,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": null,
+          "reprend": "Assistant(e) ménager(ère) 2",
+          "taches": [
+            {
+              "texte": "Le niveau référent implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Maîtrise parfaite de l'ensemble des tâches AM2 avec une productivité supérieure.",
+                "Capacité à organiser seul son planning de tâches sur le mois (roulement des pièces à fond).",
+                "Gestion des stocks de produits d'entretien et signalement des besoins au client.",
+                "Technicité : Nettoyage des vitres, façades, portes, poignées avec techniques professionnelles.",
+                "Désinfection protocolaire : Désinfection pointue des zones de contact (téléphones, interrupteurs, poignées), aération et dépoussiérage des équipements informatiques/écrans.",
+                "Matériaux : Entretien de surfaces spécifiques (marbre, argenterie, cuivres, parquets cirés).",
+                "Gestion des déchets : Tri sélectif complexe, vidage et désinfection complète des poubelles.",
+                "Intégration et formation terrain complète des nouveaux embauchés (AM1/AM2) en autonomie.",
+                "Contrôle qualité des prestations au domicile des clients (visites de courtoisie/contrôle).",
+                "Gestion des approvisionnements en matériel/consommables pour l'agence ou les kits salariés.",
+                "Remontée d'informations à la direction."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Garde d'enfant(s)",
+      "niveaux": [
+        {
+          "code": "GE2",
+          "intitule": "Garde d'enfant(s) 2",
+          "niveau_ccn": "II",
+          "sous_niveau": null,
+          "taux_minimum": 12.02,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": null,
+          "reprend": null,
+          "taches": [
+            {
+              "texte": "A ce titre, il sera chargé d'exercer une garde sur les lieux de vie ou d'activité d'un ou plusieurs enfants de plus de 3 ans, en présence ou non des parents. Ses tâches seront majoritairement les suivantes :",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Assurer une présence et veiller à la sécurité permanente (domicile ou extérieur).",
+                "Trajets école/activités selon consignes.",
+                "Accompagnement aux devoirs (niveau primaire).",
+                "Rendre compte aux parents (cahier de liaison ou oral) des événements."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GE3",
+          "intitule": "Garde d'enfant(s) 3",
+          "niveau_ccn": "III",
+          "sous_niveau": null,
+          "taux_minimum": 12.12,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": [],
+          "reprend": null,
+          "taches": [
+            {
+              "texte": "A ce titre, il sera chargé d'exercer une garde sur les lieux de vie ou d'activité d'un ou plusieurs enfants de moins ou de plus de 3 ans, en présence ou non des parents. Ses tâches seront majoritairement les suivantes :",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Assurer une présence et veiller à la sécurité permanente (domicile ou extérieur).",
+                "Trajets école/activités selon consignes.",
+                "Accompagnement aux devoirs (niveau primaire).",
+                "Rendre compte aux parents (cahier de liaison ou oral) des événements.",
+                "Soins complets (selon l'âge) : Toilette, change, habillage, veille état de santé, apprentissage propreté.",
+                "Alimentation : Préparation et aide à la prise des repas (biberons, diversification).",
+                "Éveil : Contribution au développement psychomoteur, activités ludo-éducatives adaptées.",
+                "Entretien lié à l'enfant : Linge de l'enfant, nettoyage des jouets, du matériel de puériculture et des pièces de vie de l'enfant."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GE3_CONFIRME",
+          "intitule": "Garde d'enfant(s) 3 - Confirmé",
+          "niveau_ccn": "III",
+          "sous_niveau": "Confirmé",
+          "taux_minimum": 12.22,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": [],
+          "reprend": "Garde d'enfant(s) 3",
+          "taches": [
+            {
+              "texte": "Le niveau confirmé implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Gestion autonome du rythme de l'enfant (sommeil, repas) sans besoin de consignes pas à pas.",
+                "Gestion simultanée d'une fratrie avec âges mélangés (ex: un bébé + un périscolaire).",
+                "Capacité à proposer un programme d'activités hebdomadaire varié."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GE3_EXPERT",
+          "intitule": "Garde d'enfant(s) 3 - Expert",
+          "niveau_ccn": "III",
+          "sous_niveau": "Expert",
+          "taux_minimum": 12.32,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": [],
+          "reprend": "Garde d'enfant(s) 3",
+          "taches": [
+            {
+              "texte": "Le niveau expert implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Gestion autonome du rythme de l'enfant (sommeil, repas) sans besoin de consignes pas à pas.",
+                "Gestion simultanée d'une fratrie avec âges mélangés (ex: un bébé + un périscolaire).",
+                "Capacité à proposer un programme d'activités hebdomadaire varié.",
+                "Accompagnement pédagogique spécifique (méthodes type Montessori, aide aux devoirs tous niveaux).",
+                "Relais parental complet sur des gardes longues durées ou horaires atypiques (nuits)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Assistant(e) de vie",
+      "niveaux": [
+        {
+          "code": "AV2",
+          "intitule": "Assistant(e) de vie 2",
+          "niveau_ccn": "III",
+          "sous_niveau": null,
+          "taux_minimum": 12.02,
+          "taux_futur": null,
+          "date_effet_futur": null,
+          "diplomes": [],
+          "reprend": null,
+          "taches": [
+            {
+              "texte": "A ce titre, il sera chargé d'intervenir au domicile d'un particulier afin d'accompagner une personne en perte d'autonomie. Les tâches du salarié seront majoritairement les suivantes :",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Hygiène : Accompagnement aux actes d'hygiène (aide à la toilette, pas de toilette médicalisée complète au lit).",
+                "Alimentation : Conception de repas simples, aide à la prise de repas.",
+                "Vie sociale : Accompagnement aux sorties en sécurité, stimulation sociale et tâches quotidiennes.",
+                "Intendance : Entretien des espaces de vie, courses, tâches administratives simples (courrier)."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AV3",
+          "intitule": "Assistant(e) de vie 3",
+          "niveau_ccn": "IV",
+          "sous_niveau": null,
+          "taux_minimum": 12.17,
+          "taux_futur": 12.47,
+          "date_effet_futur": "2027-01-01",
+          "diplomes": [],
+          "reprend": null,
+          "taches": [
+            {
+              "texte": "A ce titre, il sera chargé d'intervenir au domicile d'un particulier afin d'accompagner une personne dont l'autonomie est altérée. Les tâches du salarié seront majoritairement les suivantes :",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Hygiène : Accompagnement aux actes d'hygiène (aide à la toilette, pas de toilette médicalisée complète au lit).",
+                "Alimentation : Conception de repas spécifiques, aide à la prise de repas.",
+                "Vie sociale : Accompagnement aux sorties en sécurité, stimulation sociale et tâches quotidiennes.",
+                "Intendance : Entretien des espaces de vie, courses, tâches administratives simples (courrier)."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AV3_CONFIRME",
+          "intitule": "Assistant(e) de vie 3 - Confirmé",
+          "niveau_ccn": "IV",
+          "sous_niveau": "Confirmé",
+          "taux_minimum": 12.27,
+          "taux_futur": 12.57,
+          "date_effet_futur": "2027-01-01",
+          "diplomes": [],
+          "reprend": "Assistant(e) de vie 3",
+          "taches": [
+            {
+              "texte": "Le niveau confirmé implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Maîtrise technique du matériel médical (lève-personne, lit médicalisé).",
+                "Gestion des troubles du comportement modérés (angoisse, désorientation).",
+                "Aide à la toilette complète (au lit ou au lavabo) en autonomie.",
+                "Doublon de prestation avec de nouveaux embauchés (AV1/AV3)."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AV3_EXPERT",
+          "intitule": "Assistant(e) de vie 3 - Expert",
+          "niveau_ccn": "IV",
+          "sous_niveau": "Expert",
+          "taux_minimum": 12.37,
+          "taux_futur": 12.67,
+          "date_effet_futur": "2027-01-01",
+          "diplomes": [],
+          "reprend": "Assistant(e) de vie 3",
+          "taches": [
+            {
+              "texte": "Le niveau expert implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Maîtrise technique du matériel médical (lève-personne, lit médicalisé).",
+                "Gestion des troubles du comportement modérés (angoisse, désorientation).",
+                "Aide à la toilette complète (au lit ou au lavabo) en autonomie.",
+                "Accompagnement soins palliatifs / fin de vie à domicile.",
+                "Gestion de pathologies lourdes (SLA, Alzheimer stade avancé).",
+                "Aide à la prise de médicaments (selon pilulier préparé).",
+                "Intégration et formation terrain des nouveaux embauchés (AV2/AV3) en autonomie."
+              ]
+            }
+          ]
+        },
+        {
+          "code": "AV3_REFERENT",
+          "intitule": "Assistant(e) de vie 3 - Référent",
+          "niveau_ccn": "IV",
+          "sous_niveau": "Référent",
+          "taux_minimum": 12.47,
+          "taux_futur": 12.77,
+          "date_effet_futur": "2027-01-01",
+          "diplomes": [],
+          "reprend": "Assistant(e) de vie 3",
+          "taches": [
+            {
+              "texte": "Le niveau référent implique:",
+              "points": []
+            },
+            {
+              "texte": "",
+              "points": [
+                "Maîtrise technique du matériel médical (lève-personne, lit médicalisé).",
+                "Gestion des troubles du comportement modérés (angoisse, désorientation).",
+                "Aide à la toilette complète (au lit ou au lavabo) en autonomie.",
+                "Accompagnement soins palliatifs / fin de vie à domicile.",
+                "Gestion de pathologies lourdes (SLA, Alzheimer stade avancé).",
+                "Aide à la prise de médicaments (selon pilulier préparé).",
+                "Intégration et formation terrain des nouveaux embauchés (AV2/AV3) en autonomie.",
+                "Évaluation des besoins au domicile du prospect (visite d'évaluation).",
+                "Présentation de l'intervenant au bénéficiaire (mise en place).",
+                "Tutorat des AV2/AV3 débutants.",
+                "Astreinte téléphonique et gestion de conflits simples."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
