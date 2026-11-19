@@ -58,44 +58,77 @@ function chargerServiceWorker() {
 
 const attendre = () => new Promise((r) => setTimeout(r, 0));
 
+/** Une grille de la forme du contrat, reconnaissable à son jour. @param {string} jour */
+const grille = (jour) =>
+  JSON.stringify({
+    jour,
+    smic_horaire: 12.31,
+    metiers: [{ titre: 'Garde', niveaux: [{ code: 'GE2', intitule: 'GE 2', taux_minimum: 12.4 }] }],
+  });
+/** @param {string} corps @param {number} [status] */
+const repondre =
+  (corps, status = 200) =>
+  async () =>
+    new Response(corps, { status });
+const coupe = async () => Promise.reject(new TypeError('Failed to fetch'));
+
 describe('service worker et grille du SIRH', () => {
   it('hors ligne, sert la dernière grille reçue', async () => {
     const sw = chargerServiceWorker();
-    sw.reseau.reponse = async () => new Response('{"jour":"2026-11-19"}', { status: 200 });
-    expect(await (await sw.demanderGrille()).text()).toBe('{"jour":"2026-11-19"}');
+    sw.reseau.reponse = repondre(grille('2026-11-19'));
+    expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
     await attendre();
 
-    sw.reseau.reponse = async () => Promise.reject(new TypeError('Failed to fetch'));
-    expect(await (await sw.demanderGrille()).text()).toBe('{"jour":"2026-11-19"}');
+    sw.reseau.reponse = coupe;
+    expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
   });
 
   it("réseau d'abord : une grille plus récente remplace la précédente", async () => {
     const sw = chargerServiceWorker();
-    sw.reseau.reponse = async () => new Response('"ancienne"', { status: 200 });
+    sw.reseau.reponse = repondre(grille('2026-11-18'));
     await sw.demanderGrille();
     await attendre();
-    sw.reseau.reponse = async () => new Response('"nouvelle"', { status: 200 });
-    expect(await (await sw.demanderGrille()).text()).toBe('"nouvelle"');
+    sw.reseau.reponse = repondre(grille('2026-11-19'));
+    expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
     await attendre();
-    sw.reseau.reponse = async () => new Response('erreur', { status: 503 });
-    expect(await (await sw.demanderGrille()).text()).toBe('"nouvelle"');
+    sw.reseau.reponse = repondre('erreur', 503);
+    expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
   });
+
+  it.each([
+    ['champ renommé', JSON.stringify({ jour: '2026-12-01', smic: 12.31, metiers: [] })],
+    ['aucun métier', JSON.stringify({ jour: '2026-12-01', smic_horaire: 12.31, metiers: [] })],
+    ['pas du JSON', '<!DOCTYPE html><title>Maintenance</title>'],
+  ])(
+    "une réponse 200 qui n'a pas la forme du contrat (%s) n'écrase pas la dernière bonne grille",
+    async (_cas, corps) => {
+      const sw = chargerServiceWorker();
+      sw.reseau.reponse = repondre(grille('2026-11-19'));
+      await sw.demanderGrille();
+      await attendre();
+      sw.reseau.reponse = repondre(corps);
+      expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
+      await attendre();
+      sw.reseau.reponse = coupe;
+      expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
+    }
+  );
 
   it('sans grille déjà reçue, renvoie une erreur réseau (la page prend config.js)', async () => {
     const sw = chargerServiceWorker();
-    sw.reseau.reponse = async () => Promise.reject(new TypeError('Failed to fetch'));
+    sw.reseau.reponse = coupe;
     expect((await sw.demanderGrille()).type).toBe('error');
   });
 
   it("une nouvelle version de l'app ne purge pas la dernière grille", async () => {
     const sw = chargerServiceWorker();
-    sw.reseau.reponse = async () => new Response('"grille"', { status: 200 });
+    sw.reseau.reponse = repondre(grille('2026-11-19'));
     await sw.demanderGrille();
     await attendre();
     await new Promise((resolve) =>
       sw.ecouteurs.activate({ waitUntil: (/** @type {Promise<unknown>} */ p) => p.then(resolve) })
     );
-    sw.reseau.reponse = async () => Promise.reject(new TypeError('Failed to fetch'));
-    expect(await (await sw.demanderGrille()).text()).toBe('"grille"');
+    sw.reseau.reponse = coupe;
+    expect(await (await sw.demanderGrille()).text()).toBe(grille('2026-11-19'));
   });
 });

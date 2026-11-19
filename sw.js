@@ -80,6 +80,14 @@ const FLUX_GRILLE_URL = 'https://sirh.serviam.app/metiers-niveaux.json';
 const FLUX_CACHE = 'appintervenants-flux-sirh';
 const FLUX_DELAI_MS = 4000;
 
+// Forme minimale du contrat (jour, SMIC, au moins un métier avec ses niveaux), comme grilleDepuisFlux.
+function grilleConforme(flux) {
+    return Boolean(flux) && typeof flux.jour === 'string' && typeof flux.smic_horaire === 'number'
+        && Array.isArray(flux.metiers) && flux.metiers.length > 0
+        && flux.metiers.every(m => m && Array.isArray(m.niveaux) && m.niveaux.length > 0
+            && m.niveaux.every(n => n && typeof n.code === 'string' && typeof n.taux_minimum === 'number'));
+}
+
 function grilleReseauDabord(request) {
     const reseau = new Promise((resolve, reject) => {
         const minuteur = setTimeout(() => reject(new Error('délai')), FLUX_DELAI_MS);
@@ -87,8 +95,12 @@ function grilleReseauDabord(request) {
             clearTimeout(minuteur);
             if (!reponse.ok) return reject(new Error('HTTP ' + reponse.status));
             const copie = reponse.clone();
-            caches.open(FLUX_CACHE).then(cache => cache.put(FLUX_GRILLE_URL, copie));
-            resolve(reponse);
+            // Seule une grille de la forme du contrat remplace la dernière gardée et part à la page.
+            reponse.clone().json().then(flux => {
+                if (!grilleConforme(flux)) return reject(new Error('grille non conforme'));
+                caches.open(FLUX_CACHE).then(cache => cache.put(FLUX_GRILLE_URL, copie));
+                resolve(reponse);
+            }, () => reject(new Error('grille illisible')));
         }, err => { clearTimeout(minuteur); reject(err); });
     });
     return reseau.catch(() =>

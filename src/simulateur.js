@@ -14,13 +14,14 @@ import {
     calculateTotalMoyen,
     calculateCoutEmployeur
 } from './calculator.js';
-import { chargerGrille, postesDuSimulateur, urlDuFlux } from './grille-sirh.js';
+import { chargerGrille, grilleDeSecours, postesDuSimulateur, urlDuFlux } from './grille-sirh.js';
 
-// Grille du SIRH (taux par niveau et SMIC), config.js en dernier secours
-const GRILLE = await chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) });
+// Le simulateur démarre tout de suite sur la grille de config.js, puis prend celle du SIRH
+// (taux par niveau et SMIC) dès qu'elle arrive : il n'attend jamais le réseau.
+const GRILLE_DEPART = grilleDeSecours(GRILLE_SALARIALE);
 
 // CONSTANTES depuis GRILLE_SALARIALE
-const SMIC_HORAIRE         = GRILLE.smicHoraire;
+let SMIC_HORAIRE           = GRILLE_DEPART.smicHoraire;
 const KM_RATE              = GRILLE_SALARIALE.kmRate;
 const TICKET_EMPLOYEE_SHARE = GRILLE_SALARIALE.ticketEmployeeShare;
 const PRIME_CARBURANT_MAX  = GRILLE_SALARIALE.primeCarburantMax;
@@ -29,7 +30,11 @@ const CHEQUES_VACANCES     = GRILLE_SALARIALE.chequesVacancesEmployeur;
 const PRIME_ANCIENNETE     = GRILLE_SALARIALE.primeAnciennete;
 
 // POSTES : un par niveau de la grille
-const POSTES = postesDuSimulateur(GRILLE);
+let POSTES = postesDuSimulateur(GRILLE_DEPART);
+/** Poste choisi par l'utilisateur (libellé), gardé quand la grille du SIRH arrive. @type {string | null} */
+let posteChoisi = null;
+/** Vrai tant que l'utilisateur n'a ni choisi de poste ni tapé de taux : le taux suit alors le SMIC. */
+let tauxParDefaut = true;
 
 // ÉLÉMENTS
 const inputs = {
@@ -121,19 +126,29 @@ function calculate() {
     if (outputs.coutEmployeur)  outputs.coutEmployeur.textContent  = formatCurrency(coutGlobal);
 }
 
-// Remplir le sélecteur de postes
-if (inputs.poste) {
+// Remplir le sélecteur de postes (au départ, puis quand la grille du SIRH arrive)
+function remplirPostes() {
     const posteEl = inputs.poste;
-    POSTES.forEach((p, i) => {
+    if (!posteEl) return;
+    posteEl.replaceChildren(...POSTES.map((p, i) => {
         const opt = document.createElement('option');
         opt.value       = String(i);
         opt.textContent = `${p.label} (${p.rate.toFixed(2)} €)`;
-        posteEl.appendChild(opt);
-    });
+        return opt;
+    }));
+    const idx = POSTES.findIndex(p => p.label === posteChoisi);
+    if (idx >= 0) posteEl.value = String(idx);
+}
+
+if (inputs.poste) {
+    const posteEl = inputs.poste;
+    remplirPostes();
     posteEl.addEventListener('change', () => {
         const idx   = parseInt(posteEl.value, 10);
         const poste = POSTES[idx];
         if (poste && inputs.rate) {
+            posteChoisi = poste.label;
+            tauxParDefaut = false;
             inputs.rate.value = poste.rate.toFixed(2);
             calculate();
         }
@@ -160,5 +175,17 @@ for (const [id, text] of Object.entries(simStaticValues)) {
 // Valeur par défaut taux horaire
 if (inputs.rate) inputs.rate.value = SMIC_HORAIRE.toFixed(2);
 
+inputs.rate?.addEventListener('input', () => { tauxParDefaut = false; posteChoisi = null; });
+
 loadAgencyConfig();
 calculate();
+
+chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) }).then(grille => {
+    SMIC_HORAIRE = grille.smicHoraire;
+    POSTES = postesDuSimulateur(grille);
+    remplirPostes();
+    const poste = POSTES.find(p => p.label === posteChoisi);
+    if (inputs.rate && poste) inputs.rate.value = poste.rate.toFixed(2);
+    else if (inputs.rate && tauxParDefaut) inputs.rate.value = SMIC_HORAIRE.toFixed(2);
+    calculate();
+});
