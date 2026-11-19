@@ -57,13 +57,19 @@ function blocDeTaches(bloc) {
   return { texte: typeof b.texte === 'string' ? b.texte : '', points };
 }
 
+/** @param {Date} d */
+const jourLocal = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 /**
  * Adapte une réponse du flux du SIRH en grille de l'app. Lève une erreur si la réponse n'a pas
  * la forme du contrat (jour, SMIC, au moins un métier dont chaque niveau a un code et un taux).
+ * Une grille gardée hors ligne dont la prochaine date d'effet est passée prend le taux de cette date.
  * @param {unknown} flux
+ * @param {string} [aujourdhui] jour local AAAA-MM-JJ (par défaut, celui de l'appareil)
  * @returns {Grille}
  */
-export function grilleDepuisFlux(flux) {
+export function grilleDepuisFlux(flux, aujourdhui = jourLocal(new Date())) {
   const f = /** @type {{ jour?: unknown, smic_horaire?: unknown, metiers?: unknown }} */ (
     flux ?? {}
   );
@@ -83,14 +89,17 @@ export function grilleDepuisFlux(flux) {
       if (!estTexte(x.code) || !estTexte(x.intitule) || !estTaux(x.taux_minimum)) {
         throw new Error('Flux des métiers et niveaux : niveau sans code, intitulé ou taux');
       }
-      const futur = estTaux(x.taux_futur) && estTexte(x.date_effet_futur);
+      const aVenir = estTaux(x.taux_futur) && estTexte(x.date_effet_futur);
+      const echu = aVenir && /** @type {string} */ (x.date_effet_futur) <= aujourdhui;
+      const futur = aVenir && !echu;
+      const courant = echu ? /** @type {number} */ (x.taux_futur) : x.taux_minimum;
       return {
         code: x.code,
         intitule: x.intitule,
         niveauCcn: typeof x.niveau_ccn === 'string' ? x.niveau_ccn : '',
         sousNiveau: estTexte(x.sous_niveau) ? x.sous_niveau : null,
         // Le SIRH ne publie jamais un minimum sous le SMIC ; on le garantit aussi ici.
-        taux: Math.max(x.taux_minimum, smicHoraire),
+        taux: Math.max(courant, smicHoraire),
         tauxFutur: futur ? /** @type {number} */ (x.taux_futur) : null,
         dateEffetFutur: futur ? /** @type {string} */ (x.date_effet_futur) : null,
         diplomes: Array.isArray(x.diplomes) ? x.diplomes.filter(estTexte) : null,

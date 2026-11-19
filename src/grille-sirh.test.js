@@ -22,7 +22,7 @@ const repondre = (corps, status = 200) =>
 
 describe('grilleDepuisFlux', () => {
   it('reprend chaque niveau du flux avec son taux minimum du jour, sans SMIC ni bonus recalculés', () => {
-    const grille = grilleDepuisFlux(EXEMPLE);
+    const grille = grilleDepuisFlux(EXEMPLE, '2026-11-19');
     expect(grille.source).toBe('sirh');
     expect(grille.jour).toBe('2026-11-19');
     expect(grille.smicHoraire).toBe(12.02);
@@ -59,6 +59,23 @@ describe('grilleDepuisFlux', () => {
     expect(grilleDepuisFlux(flux).metiers[0].niveaux[0].taux).toBe(12.02);
   });
 
+  it("hors ligne, une grille gardée dont la date d'effet est passée prend le nouveau taux", () => {
+    const parCode = (/** @type {string} */ jour) =>
+      Object.fromEntries(
+        grilleDepuisFlux(EXEMPLE, jour)
+          .metiers.flatMap((m) => m.niveaux)
+          .map((n) => [n.code, n])
+      );
+    const veille = parCode('2026-12-31').AV3_REFERENT;
+    expect([veille.taux, veille.tauxFutur, veille.dateEffetFutur]).toEqual([
+      12.47,
+      12.77,
+      '2027-01-01',
+    ]);
+    const jourJ = parCode('2027-01-01').AV3_REFERENT;
+    expect([jourJ.taux, jourJ.tauxFutur, jourJ.dateEffetFutur]).toEqual([12.77, null, null]);
+  });
+
   it('ignore une prochaine grille sans date', () => {
     const flux = structuredClone(EXEMPLE);
     flux.metiers[0].niveaux[0].taux_futur = 13;
@@ -83,7 +100,7 @@ describe('grilleDepuisFlux', () => {
 
 describe('postesDuSimulateur', () => {
   it('donne un poste par niveau du flux, au taux du SIRH', () => {
-    const postes = postesDuSimulateur(grilleDepuisFlux(EXEMPLE));
+    const postes = postesDuSimulateur(grilleDepuisFlux(EXEMPLE, '2026-11-19'));
     expect(postes).toContainEqual({ label: 'AM2 Confirmé', rate: 12.12 });
     expect(postes).toContainEqual({ label: 'GE3', rate: 12.12 });
     expect(postes).toContainEqual({ label: 'AV3 Référent', rate: 12.47 });

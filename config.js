@@ -1,8 +1,8 @@
 // config.js — Configuration agences et grille salariale (module ES natif)
 
 // GRILLE SALARIALE COMMUNE
-// Les taux par niveau et le SMIC viennent du SIRH (https://sirh.serviam.app/metiers-niveaux.json,
-// lu par src/grille-sirh.js). Les six valeurs ci-dessous ne servent qu'en dernier secours, quand
+// Les taux par niveau et le SMIC viennent du SIRH (flux FLUX_GRILLE_URL de src/grille-sirh.js,
+// règle GUI-06 du SIRH). Les six valeurs ci-dessous ne servent qu'en dernier secours, quand
 // le SIRH n'a jamais répondu sur cet appareil. Le reste (km, titres, chèques, parrainage,
 // ancienneté, carburant) n'est publié que par ce fichier.
 export const GRILLE_SALARIALE = {
