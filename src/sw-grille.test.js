@@ -99,6 +99,38 @@ describe('service worker et grille du SIRH', () => {
     ['champ renommé', JSON.stringify({ jour: '2026-12-01', smic: 12.31, metiers: [] })],
     ['aucun métier', JSON.stringify({ jour: '2026-12-01', smic_horaire: 12.31, metiers: [] })],
     ['pas du JSON', '<!DOCTYPE html><title>Maintenance</title>'],
+    [
+      'niveau sans intitulé',
+      JSON.stringify({
+        jour: '2026-12-01',
+        smic_horaire: 12.31,
+        metiers: [{ titre: 'G', niveaux: [{ code: 'GE2', taux_minimum: 12.4 }] }],
+      }),
+    ],
+    [
+      'métier sans titre',
+      JSON.stringify({
+        jour: '2026-12-01',
+        smic_horaire: 12.31,
+        metiers: [{ niveaux: [{ code: 'GE2', intitule: 'GE 2', taux_minimum: 12.4 }] }],
+      }),
+    ],
+    [
+      'SMIC à zéro',
+      JSON.stringify({
+        jour: '2026-12-01',
+        smic_horaire: 0,
+        metiers: [{ titre: 'G', niveaux: [{ code: 'GE2', intitule: 'GE 2', taux_minimum: 12.4 }] }],
+      }),
+    ],
+    [
+      'taux à zéro',
+      JSON.stringify({
+        jour: '2026-12-01',
+        smic_horaire: 12.31,
+        metiers: [{ titre: 'G', niveaux: [{ code: 'GE2', intitule: 'GE 2', taux_minimum: 0 }] }],
+      }),
+    ],
   ])(
     "une réponse 200 qui n'a pas la forme du contrat (%s) n'écrase pas la dernière bonne grille",
     async (_cas, corps) => {

@@ -80,12 +80,15 @@ const FLUX_GRILLE_URL = 'https://sirh.serviam.app/metiers-niveaux.json';
 const FLUX_CACHE = 'appintervenants-flux-sirh';
 const FLUX_DELAI_MS = 4000;
 
-// Forme minimale du contrat (jour, SMIC, au moins un métier avec ses niveaux), comme grilleDepuisFlux.
+// Forme du contrat, avec les mêmes exigences que grilleDepuisFlux (src/grille-sirh.js) : une
+// réponse que la page refuserait ne remplace jamais la dernière bonne grille gardée.
+const texteNonVide = v => typeof v === 'string' && v.trim() !== '';
+const tauxPositif = v => typeof v === 'number' && Number.isFinite(v) && v > 0;
 function grilleConforme(flux) {
-    return Boolean(flux) && typeof flux.jour === 'string' && typeof flux.smic_horaire === 'number'
+    return Boolean(flux) && texteNonVide(flux.jour) && tauxPositif(flux.smic_horaire)
         && Array.isArray(flux.metiers) && flux.metiers.length > 0
-        && flux.metiers.every(m => m && Array.isArray(m.niveaux) && m.niveaux.length > 0
-            && m.niveaux.every(n => n && typeof n.code === 'string' && typeof n.taux_minimum === 'number'));
+        && flux.metiers.every(m => m && texteNonVide(m.titre) && Array.isArray(m.niveaux) && m.niveaux.length > 0
+            && m.niveaux.every(n => n && texteNonVide(n.code) && texteNonVide(n.intitule) && tauxPositif(n.taux_minimum)));
 }
 
 function grilleReseauDabord(request) {

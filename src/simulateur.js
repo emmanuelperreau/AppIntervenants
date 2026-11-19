@@ -136,8 +136,9 @@ function remplirPostes() {
         opt.textContent = `${p.label} (${p.rate.toFixed(2)} €)`;
         return opt;
     }));
+    // Le poste choisi s'il existe encore, sinon le premier : le sélecteur montre toujours une option.
     const idx = POSTES.findIndex(p => p.label === posteChoisi);
-    if (idx >= 0) posteEl.value = String(idx);
+    posteEl.value = String(Math.max(idx, 0));
 }
 
 if (inputs.poste) {
@@ -184,6 +185,8 @@ chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location) }).then(grille
     SMIC_HORAIRE = grille.smicHoraire;
     POSTES = postesDuSimulateur(grille);
     remplirPostes();
+    // Un poste choisi qui n'existe plus dans la grille du SIRH cède la place au premier affiché.
+    if (posteChoisi && !POSTES.some(p => p.label === posteChoisi)) posteChoisi = POSTES[0]?.label ?? null;
     const poste = POSTES.find(p => p.label === posteChoisi);
     if (inputs.rate && poste) inputs.rate.value = poste.rate.toFixed(2);
     else if (inputs.rate && tauxParDefaut) inputs.rate.value = SMIC_HORAIRE.toFixed(2);

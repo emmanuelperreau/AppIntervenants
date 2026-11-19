@@ -115,4 +115,75 @@ describe('démarrage du simulateur', () => {
     expect(poste.options[Number(poste.value)].textContent).toBe('GE3 (12.47 €)');
     expect(page['input-rate'].value).toBe('12.47');
   });
+
+  /** Un flux qui ne porte que GE2 et GE3, avec un SMIC à 12,50. */
+  const fluxGarde = () =>
+    new Response(
+      JSON.stringify({
+        jour: '2026-11-19',
+        smic_horaire: 12.5,
+        metiers: [
+          {
+            titre: 'Garde',
+            niveaux: [
+              { code: 'GE2', intitule: 'GE 2', taux_minimum: 12.6 },
+              { code: 'GE3', intitule: 'GE 3', taux_minimum: 12.8 },
+            ],
+          },
+        ],
+      })
+    );
+
+  async function demarrer() {
+    /** @type {(r: Response) => void} */
+    let repondre = () => {};
+    const page = installerPage(() => new Promise((r) => (repondre = r)));
+    await import('./simulateur.js');
+    return { page, repondre: (/** @type {Response} */ r) => repondre(r) };
+  }
+
+  it("un taux tapé avant l'arrivée de la grille n'est pas écrasé", async () => {
+    const { page, repondre } = await demarrer();
+    const taux = page['input-rate'];
+    taux.value = '15.00';
+    taux.declencher('input');
+    repondre(fluxGarde());
+    await vi.waitFor(() => expect(page['input-poste'].options.length).toBe(2));
+    expect(taux.value).toBe('15.00');
+  });
+
+  it('un poste choisi puis un taux tapé : le taux tapé reste', async () => {
+    const { page, repondre } = await demarrer();
+    const poste = page['input-poste'];
+    poste.value = poste.options.find((/** @type {any} */ o) =>
+      o.textContent.startsWith('GE3 (')
+    ).value;
+    poste.declencher('change');
+    const taux = page['input-rate'];
+    taux.value = '14.20';
+    taux.declencher('input');
+    repondre(fluxGarde());
+    await vi.waitFor(() => expect(poste.options.length).toBe(2));
+    expect(taux.value).toBe('14.20');
+  });
+
+  it('sans saisie, le taux suit le SMIC du SIRH', async () => {
+    const { page, repondre } = await demarrer();
+    repondre(fluxGarde());
+    await vi.waitFor(() => expect(page['input-rate'].value).toBe('12.50'));
+  });
+
+  it('un poste choisi absent de la grille du SIRH : le poste affiché et le taux concordent', async () => {
+    const { page, repondre } = await demarrer();
+    const poste = page['input-poste'];
+    poste.value = poste.options.find((/** @type {any} */ o) =>
+      o.textContent.startsWith('AV3 Référent')
+    ).value;
+    poste.declencher('change');
+    repondre(fluxGarde());
+    await vi.waitFor(() => expect(poste.options.length).toBe(2));
+    const affiche = poste.options[Number(poste.value)];
+    expect(affiche, 'une option du sélecteur est affichée').toBeDefined();
+    expect(affiche.textContent).toBe(`GE2 (${page['input-rate'].value} €)`);
+  });
 });
