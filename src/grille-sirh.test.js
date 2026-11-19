@@ -25,7 +25,7 @@ describe('grilleDepuisFlux', () => {
     const grille = grilleDepuisFlux(EXEMPLE, '2026-11-19');
     expect(grille.source).toBe('sirh');
     expect(grille.jour).toBe('2026-11-19');
-    expect(grille.smicHoraire).toBe(12.02);
+    expect(grille.smicHoraire).toBe(12.31);
     expect(grille.metiers.map((m) => [m.titre, m.cle])).toEqual([
       ['Assistant(e) ménager(ère)', 'am'],
       ["Garde d'enfant(s)", 'ge'],
@@ -56,7 +56,7 @@ describe('grilleDepuisFlux', () => {
   it('ne laisse jamais un taux sous le SMIC du flux', () => {
     const flux = structuredClone(EXEMPLE);
     flux.metiers[0].niveaux[0].taux_minimum = 11.5;
-    expect(grilleDepuisFlux(flux).metiers[0].niveaux[0].taux).toBe(12.02);
+    expect(grilleDepuisFlux(flux).metiers[0].niveaux[0].taux).toBe(12.31);
   });
 
   it("hors ligne, une grille gardée dont la date d'effet est passée prend le nouveau taux", () => {
@@ -101,8 +101,9 @@ describe('grilleDepuisFlux', () => {
 describe('postesDuSimulateur', () => {
   it('donne un poste par niveau du flux, au taux du SIRH', () => {
     const postes = postesDuSimulateur(grilleDepuisFlux(EXEMPLE, '2026-11-19'));
-    expect(postes).toContainEqual({ label: 'AM2 Confirmé', rate: 12.12 });
-    expect(postes).toContainEqual({ label: 'GE3', rate: 12.12 });
+    expect(postes).toContainEqual({ label: 'AM2', rate: 12.31 });
+    expect(postes).toContainEqual({ label: 'AM2 Confirmé', rate: 12.31 });
+    expect(postes).toContainEqual({ label: 'GE3', rate: 12.31 });
     expect(postes).toContainEqual({ label: 'AV3 Référent', rate: 12.47 });
     expect(postes).toHaveLength(14);
   });
@@ -114,7 +115,7 @@ describe('chargerGrille', () => {
     const grille = await chargerGrille(GRILLE_SALARIALE, { fetchFn });
     expect(fetchFn).toHaveBeenCalledWith(FLUX_GRILLE_URL, expect.anything());
     expect(grille.source).toBe('sirh');
-    expect(grille.smicHoraire).toBe(12.02);
+    expect(grille.smicHoraire).toBe(12.31);
   });
 
   it.each([
