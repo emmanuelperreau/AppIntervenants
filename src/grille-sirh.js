@@ -35,11 +35,16 @@ export function jourDeParis(d) {
 
 /**
  * Jour demandé par `?jour=AAAA-MM-JJ` (simulation d'une date à venir), sinon null.
+ * Une date impossible ou passée est ignorée : la grille ne connaît que le jour et l'avenir.
  * @param {{ search: string }} lieu
+ * @param {Date} [maintenant]
  */
-export function jourDemande(lieu) {
+export function jourDemande(lieu, maintenant = new Date()) {
   const j = new URLSearchParams(lieu.search).get('jour');
-  return j && /^\d{4}-\d{2}-\d{2}$/.test(j) && !Number.isNaN(Date.parse(j)) ? j : null;
+  if (!j || !/^\d{4}-\d{2}-\d{2}$/.test(j)) return null;
+  const d = new Date(`${j}T12:00:00Z`);
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== j) return null;
+  return j >= jourDeParis(maintenant) ? j : null;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // Charge le vrai simulateur.js sur un faux DOM minimal, avec un SIRH qui ne répond pas
 // (première visite, service worker pas encore actif, réseau qui pend).
@@ -58,7 +58,14 @@ function installerPage(reseau) {
   return elements;
 }
 
+// Horloge fixée au 19/11/2026 : les cas sans date ne doivent pas changer le jour d'une hausse du SMIC.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-19T12:00:00Z'));
+});
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   vi.resetModules();
@@ -212,5 +219,14 @@ describe('démarrage du simulateur', () => {
     });
     await import('./simulateur.js');
     expect(page['input-rate'].value).toBe('12.51');
+    expect(page['sim-grille-jour'].hidden).toBe(false);
+    expect(page['sim-grille-jour'].textContent).toContain('01/12/2026');
+  });
+
+  it('?jour= une date passée ou impossible est ignorée', async () => {
+    const { jourDemande } = await import('./grille-sirh.js');
+    expect(jourDemande({ search: '?jour=2026-11-18' })).toBeNull();
+    expect(jourDemande({ search: '?jour=2026-02-30' })).toBeNull();
+    expect(jourDemande({ search: '?jour=2026-11-19' })).toBe('2026-11-19');
   });
 });

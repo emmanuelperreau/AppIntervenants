@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { GRILLE_SALARIALE } from '../config.js';
 import {
@@ -58,7 +58,7 @@ describe('grilleDepuisFlux', () => {
   it('ne laisse jamais un taux sous le SMIC du flux', () => {
     const flux = structuredClone(EXEMPLE);
     flux.metiers[0].niveaux[0].taux_minimum = 11.5;
-    expect(grilleDepuisFlux(flux).metiers[0].niveaux[0].taux).toBe(12.31);
+    expect(grilleDepuisFlux(flux, '2026-11-19').metiers[0].niveaux[0].taux).toBe(12.31);
   });
 
   it("hors ligne, une grille gardée dont la date d'effet est passée prend le nouveau taux", () => {
@@ -112,6 +112,14 @@ describe('postesDuSimulateur', () => {
 });
 
 describe('chargerGrille', () => {
+  // Ces cas portent sur la lecture du flux, pas sur la date : l'horloge est fixée au 19/11/2026,
+  // sinon ils changeraient de résultat le jour d'une hausse du SMIC.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-19T12:00:00Z'));
+  });
+  afterEach(() => vi.useRealTimers());
+
   it('lit le flux public du SIRH', async () => {
     const fetchFn = repondre(EXEMPLE);
     const grille = await chargerGrille(GRILLE_SALARIALE, { fetchFn });
@@ -304,9 +312,10 @@ describe('bascule de la grille le 01/12/2026', () => {
   });
 
   it('une date demandée par ?jour= simule la grille de ce jour et le signale', async () => {
-    expect(jourDemande({ search: '?jour=2026-12-01' })).toBe('2026-12-01');
-    expect(jourDemande({ search: '?jour=demain' })).toBeNull();
-    expect(jourDemande({ search: '' })).toBeNull();
+    const le19 = new Date('2026-11-19T12:00:00Z');
+    expect(jourDemande({ search: '?jour=2026-12-01' }, le19)).toBe('2026-12-01');
+    expect(jourDemande({ search: '?jour=demain' }, le19)).toBeNull();
+    expect(jourDemande({ search: '' }, le19)).toBeNull();
     const g = await chargerGrille(GRILLE_SALARIALE, {
       fetchFn: repondre(fluxDuTrenteNovembre()),
       jour: '2026-12-01',

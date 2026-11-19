@@ -178,6 +178,13 @@ for (const [id, text] of Object.entries(simStaticValues)) {
 // Valeur par défaut taux horaire
 if (inputs.rate) inputs.rate.value = SMIC_HORAIRE.toFixed(2);
 
+// Une date simulée se signale dès l'ouverture, sans attendre la réponse du SIRH.
+const jourAffiche = document.getElementById('sim-grille-jour');
+if (jourAffiche && JOUR_DEMANDE) {
+    jourAffiche.textContent = `Simulation au ${JOUR_DEMANDE.split('-').reverse().join('/')} : taux et SMIC de cette date.`;
+    jourAffiche.hidden = false;
+}
+
 inputs.rate?.addEventListener('input', () => { tauxParDefaut = false; posteChoisi = null; });
 
 loadAgencyConfig();
@@ -186,11 +193,6 @@ calculate();
 chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location), jour: JOUR_DEMANDE }).then(grille => {
     SMIC_HORAIRE = grille.smicHoraire;
     POSTES = postesDuSimulateur(grille);
-    const jourAffiche = document.getElementById('sim-grille-jour');
-    if (jourAffiche && grille.simulee) {
-        jourAffiche.textContent = `Simulation au ${grille.enVigueurAu.split('-').reverse().join('/')} : taux et SMIC de cette date.`;
-        jourAffiche.hidden = false;
-    }
     remplirPostes();
     // Un poste choisi qui n'existe plus dans la grille du SIRH cède la place au premier affiché.
     if (posteChoisi && !POSTES.some(p => p.label === posteChoisi)) posteChoisi = POSTES[0]?.label ?? null;
