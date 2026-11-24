@@ -3,7 +3,7 @@
 PWA 100 % statique des intervenants O2 (calcul de salaire côté navigateur), servie telle quelle par GitHub Pages et Cloudflare Pages. Aucun serveur, aucun build navigateur ni dépendance runtime.
 
 ## Gestes à effet réel
-- Dépôt public : un push sur main publie. L'agent `relecteur` relit avant tout push (le pre-push central l'impose via `.claude/relecture-avant-push`) ; un commit fait après la relecture se relit à nouveau. Jamais `--no-verify` ni `core.hooksPath`.
+- Dépôt public : un push sur main publie. Une relecture du diff `origin/main..<sha>` proportionnée à l'enjeu (agent `relecteur` ou `/code-review`), puis `git push origin <sha>:main` ; aucune garde ne retient ce push (décision d'Emmanuel du 24/11/2026). Rien de privé (nom, secret, donnée de salarié) ne part dans un commit.
 - Une grille salariale ne se change jamais ici : taux, SMIC, diplômes et tâches viennent du flux public du SIRH (`https://sirh.serviam.app/metiers-niveaux.json`, lu par `src/grille-sirh.js`). Le changement se fait dans le SIRH.
 - `CACHE_VERSION` (`sw.js`) ne se bumpe jamais à la main : `scripts/build-site.sh` remplace `'__BUILD_VERSION__'`. Voir `'v11'` ou `'__BUILD_VERSION__'` sur un hôte livré signale une substitution ratée : les PWA installées servent du contenu périmé.
 
