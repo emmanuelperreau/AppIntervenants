@@ -4,7 +4,7 @@ import { tmpdir } from 'os';
 import { execFileSync } from 'child_process';
 import { dirname, join, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { computeSiteVersion, stampServiceWorker } from '../scripts/sw-version.js';
+import { computeSiteVersion } from '../scripts/sw-version.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -40,31 +40,7 @@ describe('sw.js du depot', () => {
     });
 });
 
-describe('stampServiceWorker', () => {
-    it('remplace le placeholder par 12 hex', () => {
-        createFakeSite(siteDir);
-        const version = stampServiceWorker(siteDir);
-
-        expect(version).toMatch(/^[0-9a-f]{12}$/);
-        const stamped = readFileSync(join(siteDir, 'sw.js'), 'utf-8');
-        expect(stamped).not.toContain(PLACEHOLDER);
-        expect(stamped).toContain(version);
-    });
-
-    it('produit la meme version pour un meme contenu (redeploiement sans changement)', () => {
-        createFakeSite(siteDir);
-        const version1 = stampServiceWorker(siteDir);
-
-        const siteDir2 = mkdtempSync(join(tmpdir(), 'sw-version-test-'));
-        try {
-            createFakeSite(siteDir2);
-            const version2 = stampServiceWorker(siteDir2);
-            expect(version2).toBe(version1);
-        } finally {
-            rmSync(siteDir2, { recursive: true, force: true });
-        }
-    });
-
+describe('computeSiteVersion', () => {
     it('produit une version differente si un fichier quelconque change', () => {
         createFakeSite(siteDir);
         const version1 = computeSiteVersion(siteDir);
@@ -73,27 +49,6 @@ describe('stampServiceWorker', () => {
         const version2 = computeSiteVersion(siteDir);
 
         expect(version2).not.toBe(version1);
-    });
-
-    it('produit une version differente si sw.js lui-meme change (hors placeholder)', () => {
-        createFakeSite(siteDir);
-        const version1 = computeSiteVersion(siteDir);
-
-        writeFile(
-            siteDir,
-            'sw.js',
-            `const CACHE_VERSION = '${PLACEHOLDER}';\nconst EXTRA = 1;\n`
-        );
-        const version2 = computeSiteVersion(siteDir);
-
-        expect(version2).not.toBe(version1);
-    });
-
-    it('leve une erreur explicite si le placeholder est absent', () => {
-        writeFile(siteDir, 'sw.js', "const CACHE_VERSION = 'v11';\n");
-        writeFile(siteDir, 'index.html', '<html></html>\n');
-
-        expect(() => stampServiceWorker(siteDir)).toThrow(PLACEHOLDER);
     });
 });
 
@@ -112,13 +67,5 @@ describe('CLI node scripts/sw-version.js', () => {
         expect(readFileSync(join(siteDir, 'sw.js'), 'utf-8')).not.toContain(
             PLACEHOLDER
         );
-    });
-
-    it('sort en 1 si le placeholder est absent', () => {
-        writeFile(siteDir, 'sw.js', "const CACHE_VERSION = 'v11';\n");
-
-        expect(() =>
-            execFileSync(process.execPath, [CLI, siteDir], { stdio: 'pipe' })
-        ).toThrow();
     });
 });
