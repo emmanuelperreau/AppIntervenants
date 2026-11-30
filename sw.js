@@ -34,6 +34,7 @@ const PRECACHE_URLS = [
     './src/auto-reload.js',
     './src/sw-register.js',
     './src/agency-config.js',
+    './src/avantages.js',
     './src/icons.js',
     './src/content.js',
     './src/calculator.js',

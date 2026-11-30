@@ -106,13 +106,17 @@ export function calculateNetHoraire(netMensuel, hoursMonthly) {
 }
 
 /**
- * Calcule la prime carburant annuelle (proratisée selon heures hebdo / 35h).
+ * Calcule la prime carburant annuelle.
+ * Avec un seuil (17,5 h au 01/01/2027) : montant entier dès le seuil, max × heures / seuil en dessous.
+ * Sans seuil (règle 2026) : proratisée selon heures hebdo / 35h.
  * @param {number} hoursWeekly
  * @param {number} primeCarburantMax
+ * @param {number | null} [seuilHeures]
  * @returns {number}
  */
-export function calculatePrimeCarburant(hoursWeekly, primeCarburantMax) {
-    return (hoursWeekly * primeCarburantMax) / 35;
+export function calculatePrimeCarburant(hoursWeekly, primeCarburantMax, seuilHeures = null) {
+    if (seuilHeures === null) return (hoursWeekly * primeCarburantMax) / 35;
+    return primeCarburantMax * Math.min(hoursWeekly / seuilHeures, 1);
 }
 
 /**

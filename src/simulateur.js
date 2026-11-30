@@ -15,6 +15,7 @@ import {
     calculateCoutEmployeur
 } from './calculator.js';
 import { chargerGrille, grilleDeSecours, jourDemande, postesDuSimulateur, urlDuFlux } from './grille-sirh.js';
+import { avantagesAu } from './avantages.js';
 
 // Le simulateur démarre tout de suite sur la grille de config.js, puis prend celle du SIRH
 // (taux par niveau et SMIC) dès qu'elle arrive : il n'attend jamais le réseau.
@@ -26,7 +27,10 @@ const GRILLE_DEPART = grilleDeSecours(GRILLE_SALARIALE, JOUR_DEMANDE ?? undefine
 let SMIC_HORAIRE           = GRILLE_DEPART.smicHoraire;
 const KM_RATE              = GRILLE_SALARIALE.kmRate;
 const TICKET_EMPLOYEE_SHARE = GRILLE_SALARIALE.ticketEmployeeShare;
-const PRIME_CARBURANT_MAX  = GRILLE_SALARIALE.primeCarburantMax;
+// Prime carburant : règle en vigueur à la même date que les taux (bascule datée de config.js)
+const AVANTAGES            = avantagesAu(JOUR_DEMANDE ?? undefined).grille;
+const PRIME_CARBURANT_MAX  = AVANTAGES.primeCarburantMax;
+const PRIME_CARBURANT_SEUIL = AVANTAGES.primeCarburantSeuilHeures;
 const CHEQUES_CADEAUX      = GRILLE_SALARIALE.chequesCadeaux;
 const CHEQUES_VACANCES     = GRILLE_SALARIALE.chequesVacancesEmployeur;
 const PRIME_ANCIENNETE     = GRILLE_SALARIALE.primeAnciennete;
@@ -113,7 +117,7 @@ function calculate() {
     const smicMensuelFinal = smicNetBase;
     const smicHoraireFinal = calculateNetHoraire(smicMensuelFinal, hoursMonthly);
 
-    const primeCarburantAnnuelle = calculatePrimeCarburant(hoursWeekly, PRIME_CARBURANT_MAX);
+    const primeCarburantAnnuelle = calculatePrimeCarburant(hoursWeekly, PRIME_CARBURANT_MAX, PRIME_CARBURANT_SEUIL);
     const heuresComp             = calculateHeuresComp(hoursWeekly, rate);
     const totalMoyen             = calculateTotalMoyen(netMensuel, CHEQUES_CADEAUX, CHEQUES_VACANCES, heuresComp, primeCarburantAnnuelle);
     const totalHoraire           = calculateNetHoraire(totalMoyen, hoursMonthly);

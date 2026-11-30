@@ -23,6 +23,7 @@ export const GRILLE_SALARIALE = {
     bonusReferent: 0.30,            // Secours : supplément Référent
     kmRate: 0.45,                   // Indemnité kilométrique (EUR/km)
     primeCarburantMax: 300,         // Prime carburant annuelle max (EUR)
+    primeCarburantSeuilHeures: /** @type {number | null} */ (null), // Heures hebdo dès lesquelles la prime est entière (null : prorata sur 35 h)
     ticketValue: 6.00,              // Valeur faciale titre restaurant
     ticketEmployeeShare: 3.00,      // Part salariale titre restaurant
     chequesCadeaux: 50,             // Chèques cadeaux Noël (EUR/an)
@@ -38,6 +39,26 @@ export const GRILLE_SALARIALE = {
         3: 0.15,
         5: 0.20,
         10: 0.30
+    }
+};
+
+// Notes de service « primes et avantages » 2027 : ce qui remplace les valeurs ci-dessus et le lien
+// « Mes Avantages Salaire » de chaque agence le jour d'effet, à minuit heure de Paris
+// (src/avantages.js). Jusqu'à la veille, l'app affiche les règles et les actes 2026.
+// Dans primes.html, `data-avantages="actuels"` marque ce qui disparaît ce jour-là,
+// `data-avantages="futurs"` ce qui apparaît.
+export const AVANTAGES_FUTURS = {
+    dateEffet: '2027-01-01',        // AAAA-MM-JJ
+    grille: {
+        primeCarburantMax: 250,     // Entière dès le seuil, 250 × heures / seuil en dessous
+        primeCarburantSeuilHeures: 17.5,
+        chequesCadeauxEnfant: 0     // Plus de supplément par enfant
+    },
+    /** @type {Record<string, string>} */
+    liensAvantages: {
+        'nord-touraine': 'https://drive.google.com/file/d/1_J4V1-SxrgihJ9YDlGZw77UhAymDsKtI/preview',
+        'langeais': 'https://drive.google.com/file/d/1_J4V1-SxrgihJ9YDlGZw77UhAymDsKtI/preview',
+        'loches': 'https://drive.google.com/file/d/1pdqqAj4PkZNeu6hb1KSRXqcoqrY7ZaNh/preview'
     }
 };
 

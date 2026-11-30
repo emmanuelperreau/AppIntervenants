@@ -1,11 +1,18 @@
 // agency-config.js — Application de la configuration agence au DOM
-import { GRILLE_SALARIALE, AGENCY_CONFIGS } from '../config.js';
+import { AGENCY_CONFIGS } from '../config.js';
+import { jourDeParis, jourDemande } from './grille-sirh.js';
+import { avantagesAu, lienAvantagesAu } from './avantages.js';
+import { calculatePrimeCarburant } from './calculator.js';
 
 export function applyConfig() {
     const params = new URLSearchParams(window.location.search);
     const agencyId = window.__AGENCE__ || params.get('agence') || 'nord-touraine';
     const config = AGENCY_CONFIGS[agencyId] || AGENCY_CONFIGS['nord-touraine'];
     if (!config) return;
+
+    // Primes et avantages du jour de Paris (`?jour=AAAA-MM-JJ` simule une date à venir)
+    const jour = jourDemande(window.location) ?? jourDeParis(new Date());
+    const avantages = avantagesAu(jour);
 
     // Header
     const headerName = document.getElementById('header-agency-name');
@@ -58,7 +65,7 @@ export function applyConfig() {
 
     // Docs — liens dynamiques
     const docIds = {
-        'doc-link-avantages':        config.docs.links.avantages,
+        'doc-link-avantages':        lienAvantagesAu(agencyId, jour),
         'doc-link-due-sante':        config.docs.links.dueSante,
         'doc-link-garantie-sante':   config.docs.links.garantieSante,
         'doc-link-due-interessement': config.docs.links.dueInteressement,
@@ -94,7 +101,7 @@ export function applyConfig() {
     if (agEmailText) agEmailText.textContent = config.contacts.agence.email;
 
     // Grille salariale : taux par niveau lus dans le flux du SIRH (src/grille-rendu.js)
-    const g = GRILLE_SALARIALE;
+    const g = avantages.grille;
 
     // Valeurs dynamiques depuis GRILLE_SALARIALE
     const dynamicValues = {
@@ -110,9 +117,18 @@ export function applyConfig() {
         'val-ticket-employee':      String(g.ticketEmployeeShare),
         'val-prime-carburant-30h':  String(Math.round((30 * g.primeCarburantMax) / 35)),
         'val-prime-carburant-25h':  String(Math.round((25 * g.primeCarburantMax) / 35)),
+        'val-prime-carburant-plein': String(g.primeCarburantMax),
+        'val-prime-carburant-10h':  String(Math.round(calculatePrimeCarburant(10, g.primeCarburantMax, g.primeCarburantSeuilHeures))),
     };
     for (const [id, text] of Object.entries(dynamicValues)) {
         const el = document.getElementById(id);
         if (el) el.textContent = text;
     }
+
+    // Mentions datées de primes.html : celles du régime qui n'est pas en vigueur sortent de la page
+    const horsVigueur = avantages.futurs ? 'actuels' : 'futurs';
+    document.querySelectorAll('[data-avantages]').forEach(el => {
+        if (el.getAttribute('data-avantages') === horsVigueur) el.remove();
+        else el.removeAttribute('hidden');
+    });
 }

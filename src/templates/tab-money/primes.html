@@ -84,17 +84,28 @@
                 </div>
                 <div class="white-box">
                     <p class="simu-title">Simulations (si présent toute l'année) :</p>
-                    <div class="simu-row">
+                    <div class="simu-row" data-avantages="actuels">
                         <span>Contrat 30h :</span>
                         <span>~ <strong id="val-prime-carburant-30h">257</strong> € /an</span>
                     </div>
-                    <div class="simu-row">
+                    <div class="simu-row" data-avantages="actuels">
                         <span>Contrat 25h :</span>
                         <span>~ <strong id="val-prime-carburant-25h">214</strong> € /an</span>
                     </div>
+                    <div class="simu-row" data-avantages="futurs" hidden>
+                        <span>Contrat de 17,5h et plus :</span>
+                        <span><strong id="val-prime-carburant-plein">250</strong> € /an</span>
+                    </div>
+                    <div class="simu-row" data-avantages="futurs" hidden>
+                        <span>Contrat 10h :</span>
+                        <span>~ <strong id="val-prime-carburant-10h">143</strong> € /an</span>
+                    </div>
                 </div>
-                <p class="prime-footnote">
+                <p class="prime-footnote" data-avantages="actuels">
                     Proratisée au temps de présence et au temps de travail effectif. Le salarié doit être présent au versement.
+                </p>
+                <p class="prime-footnote" data-avantages="futurs" hidden>
+                    Montant entier dès 17,5h par semaine ; en dessous, au prorata des heures sur 17,5h. Proratisée au temps de présence. Le salarié doit être présent au versement.
                 </p>
             </div>
         </div>
@@ -141,7 +152,7 @@
                     </div>
                 </div>
                 <div class="card-body-col" style="gap:.5rem">
-                    <div class="ticket-eligible-box">
+                    <div class="ticket-eligible-box" data-avantages="actuels">
                         <svg xmlns="http://www.w3.org/2000/svg"
                              width="14"
                              height="14"
@@ -223,7 +234,7 @@
             </div>
             <h3>Chèques Cadeaux</h3>
         </div>
-        <div class="cheques-header-badge">Après 2 mois d'ancienneté à la date de distribution</div>
+        <div class="cheques-header-badge" data-avantages="actuels">Après 2 mois d'ancienneté à la date de distribution</div>
     </div>
     <div class="cheques-grid">
         <div class="cheque-item cheque-noel">
@@ -248,7 +259,7 @@
                 </div>
                 <p class="cheque-sub">
                     <span class="cheque-amount"><span id="val-cheques-cadeaux">50 €</span> /an</span>
-                    <span class="cheque-sub-small">+ <span id="val-cheques-cadeaux-enfant">15 €</span> / enfant (-16 ans)</span>
+                    <span class="cheque-sub-small" data-avantages="actuels">+ <span id="val-cheques-cadeaux-enfant">15 €</span> / enfant (-16 ans)</span>
                 </p>
             </div>
         </div>

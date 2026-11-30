@@ -148,6 +148,19 @@ describe('Simulateur de salaire — Fonctions de calcul', () => {
         });
     });
 
+    describe('calculatePrimeCarburant avec seuil (règle au 01/01/2027)', () => {
+        it('donne le montant entier dès 17,5 h par semaine', () => {
+            expect(calculatePrimeCarburant(17.5, 250, 17.5)).toBe(250);
+            expect(calculatePrimeCarburant(24, 250, 17.5)).toBe(250);
+            expect(calculatePrimeCarburant(35, 250, 17.5)).toBe(250);
+        });
+        it('vaut 250 × heures / 17,5 en dessous du seuil', () => {
+            expect(calculatePrimeCarburant(10, 250, 17.5)).toBeCloseTo(142.86, 2);
+            expect(calculatePrimeCarburant(17, 250, 17.5)).toBeCloseTo(242.86, 2);
+            expect(calculatePrimeCarburant(0, 250, 17.5)).toBe(0);
+        });
+    });
+
     describe('calculateHeuresComp', () => {
         it('donne le montant EUR pour un contrat 24h au SMIC', () => {
             expect(calculateHeuresComp(24, SMIC_HORAIRE)).toBeCloseTo(60 * SMIC_HORAIRE * 1.10, 2);
