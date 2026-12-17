@@ -26,16 +26,15 @@ while [ $# -gt 0 ]; do
   esac
 done
 case "$point" in
-  */merge) echo "FUSION $methode" >> "$log"; json='{"merged":true}';;
-  */comments) echo "COMMENTAIRE" >> "$log"; json='{}';;
+  */merge) echo "FUSION $methode" >> "$log"; exit 0;;
+  */comments) echo "COMMENTAIRE" >> "$log"; exit 0;;
   */files*)
     par_page=$(printf '%s' "$point" | sed -n 's/.*per_page=\\([0-9]*\\).*/\\1/p'); par_page=\${par_page:-30}
-    if [ "$pagine" = 1 ]; then cat "$FAUX/fichiers" > "$FAUX/page"; else head -n "$par_page" "$FAUX/fichiers" > "$FAUX/page"; fi
-    json=$(jq -R . < "$FAUX/page" | jq -s 'map({filename: .})');;
-  */pulls/*) json=$(jq -n --arg sha "$FAUX_SHA" '{state:"open",draft:false,head:{sha:$sha}}');;
+    # Seule lecture faite par l'étape : --jq '.[].filename', un nom par ligne (sans jq, que toute machine de build n'a pas).
+    if [ "$pagine" = 1 ]; then cat "$FAUX/fichiers"; else head -n "$par_page" "$FAUX/fichiers"; fi;;
+  */pulls/*) printf 'open\\tfalse\\t%s\\n' "$FAUX_SHA";;
   *) echo "point inconnu $point" >&2; exit 1;;
 esac
-if [ -n "$expr" ]; then printf '%s' "$json" | jq -r "$expr"; else printf '%s\\n' "$json"; fi
 `;
 
 const lignes = () => readFileSync(FUSION, 'utf8').split('\n');
