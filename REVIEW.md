@@ -11,7 +11,7 @@ Les intervenants O2 s'en servent pour estimer leur salaire et leurs heures. Ce q
 
 ## Ce que tu rends
 - Chaque constat porte sa preuve : `fichier:ligne` et le cas qui casse. Mieux, un test Vitest qui échoue sur la tête.
-- Rien sur ce que la CI vérifie déjà : `scripts/check.sh` joue lint, tests, types et assemblage du site.
+- Rien sur ce que `scripts/check.sh` vérifie (lint, tests, types, assemblage du site) quand sa sortie verte est jointe ou que la CI l'a joué. Cloudflare Pages publie au push sans attendre la CI : ce qu'elle verrait trop tard compte.
 - Cinq remarques de style au plus, toutes non bloquantes.
 - Le code que le diff ne change pas ne bloque pas, même faux : une remarque suffit.
-- Un diff qui change la CI, `scripts/check.sh` ou un test existant pour faire passer un autre changement se signale comme bloquant.
+- Une CI ou un `check.sh` assouplis dans le diff qu'ils jugent, ou un test existant changé sans que le comportement change, se citent par leurs lignes du diff. Seul un défaut prouvé bloque.
