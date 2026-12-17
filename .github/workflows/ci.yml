@@ -30,18 +30,9 @@ jobs:
 
       - run: npm ci
 
-      - name: Lint
-        run: npm run lint
-
-      - name: Test
-        run: npm test
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Assemble site statique
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: bash scripts/build-site.sh
+      # Lint, tests, types et assemblage de _site : le même contrôle qu'en local.
+      - name: check.sh
+        run: bash scripts/check.sh
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
