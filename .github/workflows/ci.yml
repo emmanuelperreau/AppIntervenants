@@ -18,8 +18,9 @@ permissions:
   pages: write
   id-token: write
 
+# Les runs de PR ont leur groupe : ils ne remplacent pas une publication de main en attente.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:

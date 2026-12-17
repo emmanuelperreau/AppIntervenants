@@ -8,7 +8,7 @@ Une tâche est finie quand `bash scripts/check.sh` passe (lint, tests, types, as
 ## Gestes à effet réel
 - Le dépôt est public et un push sur main publie : rien de privé (nom, secret, donnée de salarié) n'entre dans un commit.
 - Livrer, c'est passer la PR de brouillon à prête une fois `scripts/check.sh` vert. La CI le rejoue, puis `fusion.yml`, lancé depuis main, fait relire le diff par Claude selon `REVIEW.md` sur le forfait d'Emmanuel (décision du 17/12/2026), commente le verdict sur la PR, et sur PASSE fusionne en squash et relance la publication. Sur BLOQUE, corriger et pousser : le circuit repart.
-- Une PR qui touche `.github/`, `scripts/check.sh` ou `REVIEW.md` est relue mais pas fusionnée par la CI, pour qu'un changement ne valide pas sa propre règle : après le verdict PASSE, `git push origin <sha>:main`.
+- Une PR qui touche `.github/`, `.claude/`, `scripts/check.sh`, `scripts/build-site.sh`, `REVIEW.md`, `package.json`, son lock ou les configurations de vitest, eslint et tsc est relue mais pas fusionnée par la CI, pour qu'un changement ne valide pas sa propre règle : après le verdict PASSE, `git push origin <sha>:main`.
 - Les grilles salariales se changent dans le SIRH, pas ici : taux, SMIC, diplômes et tâches viennent de son flux public (`https://sirh.serviam.app/metiers-niveaux.json`, lu par `src/grille-sirh.js`), pour qu'il n'y ait qu'une source.
 - `CACHE_VERSION` (`sw.js`) se laisse à `'__BUILD_VERSION__'` : `scripts/build-site.sh` la remplace. Lire `'v11'` ou `'__BUILD_VERSION__'` sur un hôte livré signale une substitution ratée, et les PWA installées servent alors du contenu périmé.
 

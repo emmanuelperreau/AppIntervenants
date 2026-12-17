@@ -3,10 +3,12 @@ name: Relecture et fusion
 # Après une CI verte sur une PR prête (non brouillon) de ce dépôt, jamais d'un fork : Claude relit le
 # diff selon REVIEW.md, sur le forfait d'Emmanuel (secret CLAUDE_CODE_OAUTH_TOKEN), puis la PR est
 # fusionnée en squash et publiée (Cloudflare Pages au push, GitHub Pages par ci.yml relancé). workflow_run exécute toujours la version de main de ce fichier : une PR
-# ne peut donc pas changer sa propre relecture. Rien du code de la PR ne s'exécute ici : le
-# relecteur lit, sans Bash hors `git diff`, `git log` et `git show`.
-# Une PR qui touche ce qui décide de ce qui passe (.github/, scripts/check.sh, REVIEW.md) est relue
-# mais pas fusionnée : elle se livre par push direct.
+# ne peut donc pas changer sa propre relecture. Rien du code de la PR ne s'exécute ici : main est
+# extrait à la racine (consignes et réglages de Claude viennent de main), la tête de la PR dans pr/,
+# et Claude tourne en `dontAsk` : rien hors lecture et `git -C pr diff|log|show`.
+# Une PR qui touche ce qui décide de ce qui passe (.github/, .claude/, scripts/check.sh, REVIEW.md,
+# package.json et son lock, configurations de vitest, eslint et tsc) est relue mais pas fusionnée :
+# elle se livre par push direct.
 on:
   workflow_run:
     workflows: ['CI & Deploy']
@@ -45,10 +47,18 @@ jobs:
             --jq "[.[] | select(.state == \"open\" and .draft == false and .base.ref == \"main\" and .head.sha == \"$SHA\")][0].number // empty")
           echo "numero=$numero" >> "$GITHUB_OUTPUT"
           [ -n "$numero" ] || echo "Aucune PR prête vers main pour $SHA : ni relecture ni fusion."
-      - uses: actions/checkout@v6
+      # main à la racine : CLAUDE.md, .claude/ et REVIEW.md de la relecture sont ceux de main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.pr.outputs.numero != ''
+        with:
+          ref: main
+          persist-credentials: false
+      # La tête de la PR à part, lue seulement.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.pr.outputs.numero != ''
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+          path: pr
           fetch-depth: 0
           persist-credentials: false
       - name: Relecture
@@ -60,12 +70,14 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             Tu relis la PR ${{ steps.pr.outputs.numero }} de ${{ github.repository }}, que tu n'as pas écrite, juste avant sa fusion : la fusion publie l'application des intervenants (dépôt public).
-            Ta consigne est `git show origin/main:REVIEW.md` (celle de main, pas celle du diff).
-            Le diff : `git diff origin/main...HEAD`. Lis le code autour autant qu'il faut. Tu ne lances aucun test : scripts/check.sh est déjà vert sur cette tête. Un secret ou une donnée personnelle réelle ajoutés par le diff bloquent, prouvés par la ligne du diff.
+            Ta consigne est `REVIEW.md` à la racine (celle de main).
+            Le code de la PR est dans `pr/` ; le diff : `git -C pr diff origin/main...HEAD`. Lis le code autour autant qu'il faut. Tu ne lances aucun test : scripts/check.sh est déjà vert sur cette tête. Un secret ou une donnée personnelle réelle ajoutés par le diff bloquent, prouvés par la ligne du diff.
             BLOQUE seulement sur un défaut que tu prouves par fichier:ligne et un cas précis qui casse ; tout le reste est une remarque, cinq de style au plus.
           claude_args: >-
             --model claude-opus-5-5
-            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*)"
+            --permission-mode dontAsk
+            --add-dir pr
+            --allowedTools "Read,Grep,Glob,Bash(git -C pr diff:*),Bash(git -C pr log:*),Bash(git -C pr show:*)"
             --json-schema '{"type":"object","properties":{"verdict":{"type":"string","enum":["PASSE","BLOQUE"]},"defauts":{"type":"array","items":{"type":"string"}},"remarques":{"type":"array","items":{"type":"string"}}},"required":["verdict","defauts","remarques"]}'
       # Le verdict et ses constats en commentaire de la PR, que la session qui l'a ouverte lit.
       - name: Verdict
@@ -115,8 +127,8 @@ jobs:
             echo "PR $PR fermée, repassée en brouillon ou tête changée depuis la relecture : pas de fusion."
             exit 0
           fi
-          sensibles=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' \
-            | grep -E '^(\.github/|scripts/check\.sh$|REVIEW\.md$)' || true)
+          sensibles=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' \
+            | grep -E '^(\.github/|\.claude/|scripts/check\.sh$|scripts/build-site\.sh$|REVIEW\.md$|package(-lock)?\.json$|vitest\.config\.js$|eslint\.config\.js$|tsconfig\.json$)' || true)
           if [ -n "$sensibles" ]; then
             printf 'Pas de fusion automatique : la PR change ce qui décide de ce qui passe (%s). Livraison par push direct.\n' \
               "$(echo $sensibles)" > "$RUNNER_TEMP/note.md"
