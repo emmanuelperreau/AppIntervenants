@@ -2,16 +2,20 @@
 
 PWA 100 % statique des intervenants O2 (calcul de salaire côté navigateur), servie telle quelle par GitHub Pages et Cloudflare Pages. Aucun serveur, aucun build navigateur ni dépendance runtime.
 
+## Fini
+Une tâche est finie quand `bash scripts/check.sh` passe (lint, tests, types, assemblage du site) et que sa sortie figure dans le compte rendu. La CI et `scripts/check.sh` ne s'assouplissent pas dans le diff qu'ils jugent. Un test existant change avec le comportement qu'il fixe, quand ce changement est voulu ; un test qui paraît faux sans que le comportement change ne se corrige pas pour passer : s'arrêter et le dire.
+
 ## Gestes à effet réel
-- Dépôt public : un push sur main publie. Une relecture du diff `origin/main..<sha>` proportionnée à l'enjeu (agent `relecteur` ou `/code-review`), puis `git push origin <sha>:main` ; aucune garde ne retient ce push (décision d'Emmanuel du 24/11/2026). Rien de privé (nom, secret, donnée de salarié) ne part dans un commit.
-- Une grille salariale ne se change jamais ici : taux, SMIC, diplômes et tâches viennent du flux public du SIRH (`https://sirh.serviam.app/metiers-niveaux.json`, lu par `src/grille-sirh.js`). Le changement se fait dans le SIRH.
-- `CACHE_VERSION` (`sw.js`) ne se bumpe jamais à la main : `scripts/build-site.sh` remplace `'__BUILD_VERSION__'`. Voir `'v11'` ou `'__BUILD_VERSION__'` sur un hôte livré signale une substitution ratée : les PWA installées servent du contenu périmé.
+- Le dépôt est public et un push sur main publie : rien de privé (nom, secret, donnée de salarié) n'entre dans un commit.
+- Avant de livrer, le diff `origin/main..<sha>` est relu par une session qui ne l'a pas écrit (agent `relecteur` ou `/code-review`), guidée par `REVIEW.md` et proportionnée à l'enjeu, puis `git push origin <sha>:main`. Aucune garde ne retient ce push (décision d'Emmanuel du 24/11/2026).
+- Les grilles salariales se changent dans le SIRH, pas ici : taux, SMIC, diplômes et tâches viennent de son flux public (`https://sirh.serviam.app/metiers-niveaux.json`, lu par `src/grille-sirh.js`), pour qu'il n'y ait qu'une source.
+- `CACHE_VERSION` (`sw.js`) se laisse à `'__BUILD_VERSION__'` : `scripts/build-site.sh` la remplace. Lire `'v11'` ou `'__BUILD_VERSION__'` sur un hôte livré signale une substitution ratée, et les PWA installées servent alors du contenu périmé.
 
 ## Faits à connaître
 - `config.js` garde ce que le SIRH ne publie pas ; son secours (`GRILLE_SALARIALE`, prochain SMIC et sa date) se tient à jour à chaque hausse du SMIC.
 - Les taux affichés sont ceux du jour de Paris de l'horloge de l'appareil : une grille ou un SMIC futur (`taux_futur`, `smic_horaire_futur`) s'applique dès minuit à Paris, même hors ligne. `?jour=AAAA-MM-JJ` simule une date.
 - En local, `?flux=./src/flux-metiers-niveaux.exemple.json` lit un flux d'exemple (le CORS du SIRH n'ouvre pas localhost).
-- Node n'est toléré que pour les tests (Vitest, `tsc --checkJs`) et le build de la CI : le calcul de salaires doit être testé tel qu'il est livré. `npm`, `npx` et `node` ouvrent un dialogue de permission : appeler `./node_modules/.bin/…` directement. La CI rejoue lint, tests et types.
+- Node ne sert qu'aux tests et au build de la CI, pour tester le calcul tel qu'il est livré. Sur le Mac, `npm`, `npx` et `node` ouvrent un dialogue de permission : appeler `./node_modules/.bin/…` directement quand c'est possible (`scripts/check.sh` le fait, sauf pour `npm ci` sans `node_modules` et l'étape `node` de l'assemblage).
 
 ## Livraison
 - Un push sur main alimente GitHub Pages (environ 2 min) et Cloudflare Pages (environ 11 min ; le check `Cloudflare Pages` du commit fait foi, `in_progress` n'est pas un échec).
