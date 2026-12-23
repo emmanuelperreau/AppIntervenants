@@ -16,7 +16,7 @@ Une tâche est finie quand `bash scripts/check.sh` passe (lint, tests, types, as
 - `config.js` garde ce que le SIRH ne publie pas ; son secours (`GRILLE_SALARIALE`, prochain SMIC et sa date) se tient à jour à chaque hausse du SMIC.
 - Les taux affichés sont ceux du jour de Paris de l'horloge de l'appareil : une grille ou un SMIC futur (`taux_futur`, `smic_horaire_futur`) s'applique dès minuit à Paris, même hors ligne. `?jour=AAAA-MM-JJ` simule une date.
 - En local, `?flux=./src/flux-metiers-niveaux.exemple.json` lit un flux d'exemple (le CORS du SIRH n'ouvre pas localhost).
-- Node ne sert qu'aux tests et au build de la CI, pour tester le calcul tel qu'il est livré. Sur le Mac, `npm`, `npx` et `node` ouvrent un dialogue de permission : appeler `./node_modules/.bin/…` directement quand c'est possible (`scripts/check.sh` le fait, sauf pour `npm ci` sans `node_modules` et l'étape `node` de l'assemblage).
+- Node ne sert qu'aux tests et au build de la CI, pour tester le calcul tel qu'il est livré : `bash scripts/check.sh` les lance tous, dépendances comprises.
 
 ## Livraison
 - Un push sur main alimente GitHub Pages (environ 2 min) et Cloudflare Pages (environ 11 min ; le check `Cloudflare Pages` du commit fait foi, `in_progress` n'est pas un échec).
