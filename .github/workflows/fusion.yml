@@ -75,6 +75,7 @@ jobs:
             BLOQUE seulement sur un défaut que tu prouves par fichier:ligne et un cas précis qui casse ; tout le reste est une remarque, cinq de style au plus.
           claude_args: >-
             --model claude-opus-5-6
+            --effort high
             --permission-mode dontAsk
             --add-dir pr
             --allowedTools "Read,Grep,Glob,Bash(git -C pr diff:*),Bash(git -C pr log:*),Bash(git -C pr show:*)"
