@@ -19,7 +19,7 @@ Hors du conteneur cloud, Playwright manque : `npm i --no-save playwright && npx 
 ## En plus, selon ce que tu as touché
 | Tu as touché | Lance | Tu dois voir |
 |---|---|---|
-| un montant ou un texte qui change à une date | l'essai avec `--jour <la veille>`, puis `--jour <le jour>` | l'ancien, puis le nouveau |
+| un montant ou un texte qui change à une date | l'essai sans date, puis avec `--jour <le jour>` et un autre dossier `--images` | l'ancien, puis le nouveau (une date passée est ignorée : à faire avant le jour dit) |
 | le calcul du simulateur | `python3 -m http.server 8004`, puis `http://localhost:8004/simulateur.html?agence=loches&flux=./src/flux-metiers-niveaux.exemple.json` dans le navigateur, avec un cas calculé à la main | le montant calculé à la main |
 | une adresse de lien | `node scripts/check-links.js` | aucun `FAIL` ; un `WARN` veut dire « non contrôlé » : l'ouvrir |
 | `sw.js`, un manifeste, un fichier ajouté ou retiré | rien de plus | les dix lignes « Cloudflare » et « GitHub Pages » en `OK` |
@@ -33,7 +33,7 @@ Hors du conteneur cloud, Playwright manque : `npm i --no-save playwright && npx 
 ```bash
 for h in appintervenants.pages.dev o2loches.serviam.app o2nordtouraine.serviam.app o2langeais.serviam.app emmanuelperreau.github.io/AppIntervenants; do printf '%s ' "$h"; curl -s "https://$h/sw.js?t=$RANDOM" | sed -n "s/^const CACHE_VERSION = '\(.*\)';/\1/p"; done
 ```
-Cinq fois la valeur que `bash scripts/build-site.sh` affiche sur `main` à jour : c'est livré. Une autre valeur : attendre et relire.
+Cinq fois la valeur que `rm -rf _site && bash scripts/build-site.sh` affiche sur `main` à jour : c'est livré. Une autre valeur : attendre et relire.
 
 ## Jamais
 - Le dépôt, ses PR et ses commentaires sont publics : aucune image ni sortie qui porte autre chose que l'exemple du dépôt.

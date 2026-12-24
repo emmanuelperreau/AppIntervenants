@@ -3,7 +3,7 @@
 PWA 100 % statique des intervenants O2 (calcul de salaire côté navigateur), servie telle quelle par GitHub Pages et Cloudflare Pages. Aucun serveur, aucun build navigateur ni dépendance runtime.
 
 ## Fini
-Une tâche est finie quand ce qui change a été vu dans un vrai navigateur (skill `verify`) et que `bash scripts/check.sh` passe (lint, tests, types, assemblage du site). Le message du commit et la PR portent `Essai : <ce qui a été lancé> → <ce qu'on a vu>` ou `Essai : non essayé, parce que <raison>`, sans rien de privé. Un contrôle vert ne se rejoue pas tant que rien n'a changé. La CI et `scripts/check.sh` ne s'assouplissent pas dans le diff qu'ils jugent. Un test existant change avec le comportement qu'il fixe, quand ce changement est voulu ; un test faux se corrige dans une PR à part, qui montre le cas où il échoue à tort.
+Une tâche est finie quand ce qui change a été vu dans un vrai navigateur (skill `verify`) et que `bash scripts/check.sh` passe (lint, tests, types, assemblage du site). Le message du commit et la PR portent `Essai : <ce qui a été lancé> → <ce qu'on a vu>` ou `Essai : non essayé, parce que <raison>`, sans rien de privé. Un contrôle vert ne se rejoue pas tant que rien n'a changé. La CI et `scripts/check.sh` ne s'assouplissent pas dans le diff qu'ils jugent. Un test existant change avec le comportement qu'il fixe, quand ce changement est voulu ; un test qui paraît faux sans que le comportement change ne se corrige pas pour passer : s'arrêter et le dire.
 
 ## Produit
 - L'intervenant l'ouvre sur son téléphone, parfois sans réseau : chaque écran de l'application s'ouvre hors ligne, et chaque texte se lit.
