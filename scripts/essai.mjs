@@ -73,6 +73,16 @@ for (const [agence, config] of Object.entries(AGENCY_CONFIGS)) for (const theme 
   dire(await page.textContent('#header-agency-name') === config.name, `${agence}, ${theme} : l'adresse ouvre la bonne agence`);
   const morts = await page.$$eval('main a', l => l.filter(a => a.getAttribute('href') === '#').map(a => a.id || a.textContent.trim()));
   dire(!morts.length, `${agence}, ${theme} : chaque lien a une destination`, morts.join(', '));
+  if (theme === 'light') {
+    // L'icône posée sur le téléphone : l'adresse de départ du manifeste que cette page annonce.
+    const depart = await page.evaluate(() => fetch(document.querySelector('link[rel=manifest]').href).then(r => r.json()).then(m => m.start_url));
+    const voisin = await contexte.newPage();
+    await voisin.goto(new URL(depart, `http://localhost:${port}/`).href);
+    await voisin.waitForSelector('#salary-grid [data-niveau]', { state: 'attached' });
+    const nom = await voisin.textContent('#header-agency-name');
+    dire(nom === config.name, `${agence} : l'icône installée ouvre la bonne agence`, `${depart} ouvre ${nom}`);
+    await voisin.close();
+  }
   const caches = [], larges = [], vides = [];
   const photo = async nom => { if (!IMAGES) return; await mkdir(IMAGES, { recursive: true }); await page.screenshot({ path: join(IMAGES, `${agence}-${theme}-${nom}.png`), fullPage: true, animations: 'disabled' }); };
   for (const o of ONGLETS) {
@@ -105,6 +115,13 @@ for (redirige of [true, false]) {
   };
   await page.goto(base + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(700);
   await couper(); await lancer(icone, 'O2 Loches', "hors ligne : l'application s'ouvre depuis l'icône");
+  const muets = [];
+  for (const o of ONGLETS) {
+    await page.click('#btn-' + o, { timeout: 1000 }).catch(() => {});
+    const texte = await page.innerText('#tab-' + o, { timeout: 1000 }).catch(() => '');
+    if (texte.trim().length < 80 || texte.includes("n'a pas pu se charger")) muets.push(o);
+  }
+  dire(!muets.length, `${hote}, hors ligne : les cinq onglets montrent leur contenu`, muets.join(', '));
   await lancer('/simulateur.html?agence=loches', 'Simulateur de Salaire', "hors ligne : le simulateur s'ouvre");
   await demarrer(); await lancer(icone, 'O2 Loches', "réseau revenu : l'application s'ouvre depuis l'icône");
   // Une nouvelle version est publiée : l'ouverture suivante la télécharge, celle d'après la montre.
