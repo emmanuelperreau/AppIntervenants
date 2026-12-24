@@ -31,16 +31,6 @@ export default [
     },
   },
   {
-    files: ["public/sw.js"],
-    languageOptions: {
-      globals: {
-        self: "readonly",
-        caches: "readonly",
-        fetch: "readonly",
-      },
-    },
-  },
-  {
     files: ["scripts/**/*.js", "**/*.test.js"],
     languageOptions: {
       globals: {
