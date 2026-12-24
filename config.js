@@ -47,6 +47,8 @@ export const GRILLE_SALARIALE = {
 // (src/avantages.js). Jusqu'à la veille, l'app affiche les règles et les actes 2026.
 // Dans primes.html, `data-avantages="actuels"` marque ce qui disparaît ce jour-là,
 // `data-avantages="futurs"` ce qui apparaît.
+// Une fois cette date passée, reporter ces valeurs et ces liens au-dessus et plus bas, puis retirer ce bloc,
+// src/avantages.js, son test, sa ligne de sw.js et les attributs data-avantages.
 export const AVANTAGES_FUTURS = {
     dateEffet: '2027-01-01',        // AAAA-MM-JJ
     grille: {

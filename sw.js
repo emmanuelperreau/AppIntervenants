@@ -114,6 +114,14 @@ function grilleReseauDabord(request) {
     );
 }
 
+// Cloudflare Pages redirige « index.html » vers « / » et « simulateur.html » vers « simulateur » : la
+// copie gardée en porte la marque, et un navigateur refuse d'ouvrir une page avec une réponse
+// redirigée. Elle est donc rendue sans cette marque.
+async function sansRedirection(reponse) {
+    if (!reponse || !reponse.redirected) return reponse;
+    return new Response(await reponse.blob(), { status: reponse.status, statusText: reponse.statusText, headers: reponse.headers });
+}
+
 // Fetch : cache-first, fallback offline.html pour les navigations
 self.addEventListener('fetch', event => {
     // Ignorer les requêtes non-GET et les requêtes cross-origin (sauf la grille du SIRH)
@@ -125,9 +133,11 @@ self.addEventListener('fetch', event => {
     }
     if (url.origin !== self.location.origin) return;
 
+    // La page est la même quelle que soit la suite de l'adresse (?agence=, ?jour=) : l'icône installée
+    // ouvre « index.html?agence=… », que le précache ne connaît que sans cette suite.
     event.respondWith(
-        caches.match(event.request).then(cached => {
-            if (cached) return cached;
+        caches.match(event.request, { ignoreSearch: event.request.mode === 'navigate' }).then(cached => {
+            if (cached) return sansRedirection(cached);
 
             return fetch(event.request).then(response => {
                 // Mettre en cache les nouvelles ressources valides
@@ -139,7 +149,7 @@ self.addEventListener('fetch', event => {
             }).catch(() => {
                 // Fallback offline pour les navigations HTML
                 if (event.request.mode === 'navigate') {
-                    return caches.match('./offline.html');
+                    return caches.match('./offline.html').then(sansRedirection);
                 }
             });
         })

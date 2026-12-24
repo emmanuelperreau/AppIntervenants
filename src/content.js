@@ -1,11 +1,11 @@
 // src/content.js — Données RH (obligations + documents)
-// Les classes CSS correspondent aux classes sémantiques de styles.css.
+// Les classes CSS sont celles de styles/components.css et styles/contacts.css.
 // NOTE : pas de concatenation dynamique, tout est écrit en entier.
 
 /**
  * Les 18 obligations de l'intervenant au quotidien.
  * Chaque entrée génère une carte dans l'onglet "Quotidien".
- * @type {readonly {icon:string,borderClass:string,iconClass:string,textClass:string,text?:string,html?:string,overlayIcon?:string,overlayClass?:string}[]}
+ * @type {readonly {icon:string,borderClass:string,iconClass:string,textClass:string,text?:string,html?:string}[]}
  */
 export const OBLIGATIONS = [
     {
@@ -139,7 +139,7 @@ export const OBLIGATIONS = [
 /**
  * Liens documents affichés dans l'onglet "Docs".
  * Les liens avec un `id` sont mis à jour dynamiquement via config.js (applyConfig).
- * colorClass correspond au préfixe doc-xxx de styles.css.
+ * colorClass : une classe doc-xxx de styles/contacts.css.
  */
 export const DOCUMENTS = [
     {
@@ -147,40 +147,24 @@ export const DOCUMENTS = [
         url: 'https://drive.google.com/file/d/1QwaUc8TZ1Ob-WEUbJF61WDoL5lIWYYZI/preview',
         icon: 'sparkles',
         colorClass: 'doc-orange',
-        hoverClass: 'hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:border-orange-200',
-        iconBgClass: 'bg-orange-100 dark:bg-orange-900/50',
-        iconTextClass: 'text-orange-600 dark:text-orange-400',
-        hoverTextClass: 'group-hover:text-orange-700 dark:group-hover:text-orange-300'
     },
     {
         title: 'Guide Garde d\'Enfant(s)',
         url: 'https://drive.google.com/file/d/1WQ38xAV4ZLMPdgYLpp1PbkHLa_uO4Ek_/preview',
         icon: 'baby',
         colorClass: 'doc-fuchsia',
-        hoverClass: 'hover:bg-fuchsia-50 dark:hover:bg-fuchsia-900/20 hover:border-fuchsia-200',
-        iconBgClass: 'bg-fuchsia-100 dark:bg-fuchsia-900/50',
-        iconTextClass: 'text-fuchsia-600 dark:text-fuchsia-400',
-        hoverTextClass: 'group-hover:text-fuchsia-700 dark:group-hover:text-fuchsia-300'
     },
     {
         title: 'Guide Assistant(e) de Vie',
         url: 'https://drive.google.com/file/d/1SscPY3Q6noC3F1ddvqJ9jouXdxVm6smh/preview',
         icon: 'heart-handshake',
         colorClass: 'doc-purple',
-        hoverClass: 'hover:bg-purple-50 dark:hover:bg-purple-900/20 hover:border-purple-200',
-        iconBgClass: 'bg-purple-100 dark:bg-purple-900/50',
-        iconTextClass: 'text-purple-600 dark:text-purple-400',
-        hoverTextClass: 'group-hover:text-purple-700 dark:group-hover:text-purple-300'
     },
     {
         title: 'Convention Collective (IDCC 3127)',
         url: 'https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027084096',
         icon: 'scale',
         colorClass: 'doc-slate',
-        hoverClass: 'hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:border-slate-300',
-        iconBgClass: 'bg-slate-100 dark:bg-slate-700',
-        iconTextClass: 'text-slate-600 dark:text-slate-300',
-        hoverTextClass: 'group-hover:text-slate-900 dark:group-hover:text-white'
     },
     {
         title: 'Mes Avantages Salaire',
@@ -188,10 +172,6 @@ export const DOCUMENTS = [
         icon: 'gem',
         id: 'doc-link-avantages',
         colorClass: 'doc-emerald',
-        hoverClass: 'hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:border-emerald-200',
-        iconBgClass: 'bg-emerald-100 dark:bg-emerald-900/50',
-        iconTextClass: 'text-emerald-600 dark:text-emerald-400',
-        hoverTextClass: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-300'
     },
     {
         title: 'Mon Intéressement',
@@ -199,10 +179,6 @@ export const DOCUMENTS = [
         icon: 'coins',
         id: 'doc-link-due-interessement',
         colorClass: 'doc-rose',
-        hoverClass: 'hover:bg-rose-50 dark:hover:bg-rose-900/20 hover:border-rose-200',
-        iconBgClass: 'bg-rose-100 dark:bg-rose-900/50',
-        iconTextClass: 'text-rose-600 dark:text-rose-400',
-        hoverTextClass: 'group-hover:text-rose-700 dark:group-hover:text-rose-300'
     },
     {
         title: 'Accord Temps de Travail',
@@ -210,19 +186,11 @@ export const DOCUMENTS = [
         icon: 'timer',
         id: 'doc-link-accord-temps',
         colorClass: 'doc-indigo',
-        hoverClass: 'hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:border-indigo-200',
-        iconBgClass: 'bg-indigo-100 dark:bg-indigo-900/50',
-        iconTextClass: 'text-indigo-600 dark:text-indigo-400',
-        hoverTextClass: 'group-hover:text-indigo-700 dark:group-hover:text-indigo-300'
     },
     {
         title: 'Sensibilisation à la Confidentialité',
         url: 'https://drive.google.com/file/d/1FsTsWV1i1u-hXZhHQcinDwzSixnLduCx/preview',
         icon: 'shield',
         colorClass: 'doc-slate',
-        hoverClass: 'hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:border-slate-300',
-        iconBgClass: 'bg-slate-100 dark:bg-slate-700',
-        iconTextClass: 'text-slate-600 dark:text-slate-300',
-        hoverTextClass: 'group-hover:text-slate-900 dark:group-hover:text-white'
     }
 ];

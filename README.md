@@ -1,51 +1,26 @@
 # AppIntervenants
 
-Application web (PWA) de gestion pour les intervenants O2. Guide complet avec simulateur de salaire, documents RH, contacts et informations quotidiennes.
+Application web installable (PWA) des intervenants O2 : accueil, quotidien, rémunération, documents, contacts, et un simulateur de salaire. Trois agences : Nord Touraine, Loches, Langeais.
 
-## Fonctionnalites
+- Pages statiques : HTML, CSS et JavaScript écrits à la main, sans serveur ni dépendance à l'exécution.
+- Les taux de salaire viennent d'un flux public ; `config.js` garde le reste et une grille de secours.
+- Une fois ouverte, l'application marche hors ligne.
 
-- **Accueil** : outils rapides (gestion cles, declaration kms, My Silae, coffre-fort bulletins)
-- **Quotidien** : equipements, securite, obligations, fiches de route
-- **Remuneration** : grille salariale 3 metiers, primes, avantages, conges
-- **Simulateur** : estimation du salaire net en temps reel
-- **Documents** : guides metier, convention collective, accords d'entreprise
-- **Contacts** : urgences, agence, medecine du travail
-
-## Stack
-
-- HTML / CSS minimaliste écrits main
-- JS Vanilla (modules ES natifs), zéro build navigateur
-- PWA : Service Worker et manifests écrits main
-- Icônes : SVG inline (aucune dépendance runtime)
-- Tests : Vitest (~45 tests) sur le calculateur ; types vérifiés par `tsc --checkJs`
-- CI/CD : GitHub Actions → GitHub Pages
-
-## Démarrage
+## Lancer et contrôler
 
 ```bash
-python3 -m http.server   # servir les fichiers statiques, puis ouvrir index.html
+python3 -m http.server 8004   # puis http://localhost:8004/?agence=loches&flux=./src/flux-metiers-niveaux.exemple.json
+bash scripts/check.sh         # lint, tests, types et assemblage du site (Node 20)
+node scripts/essai.mjs        # le site assemblé dans un vrai navigateur : trois agences, clair et sombre, hors ligne
 ```
 
-Aucune installation requise pour faire tourner l'app : ce sont des fichiers statiques bruts.
+## Ajouter une agence
 
-## Commandes
+1. une entrée dans `AGENCY_CONFIGS` (`config.js`) ;
+2. un manifeste `manifest-<agence>.json`, cité dans `scripts/build-site.sh` et dans le précache de `sw.js` ;
+3. son domaine, son titre et son manifeste dans `agence-init.js` ;
+4. le domaine sur Cloudflare Pages, admis aussi par le flux de la grille.
 
-| Commande | Description |
-|----------|-------------|
-| `python3 -m http.server` | Servir l'app en local |
-| `npx vitest run` | Tests (calculateur + intégrité des données) |
-| `npx tsc --noEmit` | Vérification des types (JSDoc, `checkJs`) |
-| `npx eslint .` | Lint |
-| `npx prettier --write .` | Formatage |
+## Livrer
 
-## Multi-agence
-
-L'app supporte plusieurs agences via le parametre `?agence=` :
-- `nord-touraine` (defaut)
-- `loches`
-
-Ajouter une agence = un objet dans `config.js` + un manifest JSON à la racine.
-
-## Deploiement
-
-Push sur `main` → CI (lint + tsc + tests + assemblage statique) → deploy automatique sur GitHub Pages.
+Une fusion sur `main` publie sur Cloudflare Pages et GitHub Pages. Les règles sont dans [CLAUDE.md](CLAUDE.md).
