@@ -1,7 +1,6 @@
 // app.js — Point d'entrée principal (Vanilla JS, ordre d'init critique)
 import { injectTemplates } from './templates/inject.js';
 import { renderObligations, renderDocuments } from './render-content.js';
-import { initIcons } from './icons.js';
 import { applyConfig } from './agency-config.js';
 import { initTabs } from './tabs.js';
 import { initInstallBanner } from './install-banner.js';
@@ -20,9 +19,6 @@ async function init() {
     // 2. Générer le contenu dynamique dans les partiels injectés
     renderObligations();
     renderDocuments();
-
-    // 3. Remplacer les éventuels data-lucide résiduels (filet de sécurité)
-    initIcons();
 
     // 4. Configurer l'agence (met à jour textes/liens selon ?agence=)
     applyConfig();

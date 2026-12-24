@@ -43,15 +43,6 @@
 .doc-emerald .doc-tile-icon { background: #ecfdf5; color: #059669; }
 .doc-emerald:hover { background: #ecfdf5; border-color: #6ee7b7; }
 .doc-emerald:hover .doc-tile-label { color: #047857; }
-.doc-amber .doc-tile-icon { background: #fffbeb; color: #d97706; }
-.doc-amber:hover { background: #fffbeb; border-color: #fde68a; }
-.doc-amber:hover .doc-tile-label { color: #92400e; }
-.doc-teal .doc-tile-icon { background: #f0fdfa; color: #0d9488; }
-.doc-teal:hover { background: #f0fdfa; border-color: #99f6e4; }
-.doc-teal:hover .doc-tile-label { color: #0f766e; }
-.doc-cyan .doc-tile-icon { background: #ecfeff; color: #0891b2; }
-.doc-cyan:hover { background: #ecfeff; border-color: #a5f3fc; }
-.doc-cyan:hover .doc-tile-label { color: #0e7490; }
 .doc-rose .doc-tile-icon { background: #fff1f2; color: #e11d48; }
 .doc-rose:hover { background: #fff1f2; border-color: #fecdd3; }
 .doc-rose:hover .doc-tile-label { color: #9f1239; }
@@ -86,8 +77,6 @@
 .btn-sky-outline:hover { background: #e0f2fe; }
 .btn-teal { background: #0d9488; color: white; }
 .btn-teal:hover { background: #0f766e; }
-.btn-orange { background: #f97316; color: white; }
-.btn-orange:hover { background: #ea580c; }
 .btn-blue { background: #2563eb; color: white; }
 .btn-blue:hover { background: #1d4ed8; }
 .btn-violet { background: #7c3aed; color: white; }

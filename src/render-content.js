@@ -79,14 +79,7 @@ export function renderObligations() {
         const borderColor = resolveBorderColor(ob.borderClass);
         const textColor = resolveColor(ob.textClass);
 
-        const iconHtml = ob.overlayIcon
-            ? `<div style="position:relative;display:inline-flex">
-                 ${icon(ob.icon, '', '32', '32')}
-                 <span style="position:absolute;top:-5px;right:-5px;background:white;border-radius:50%;padding:2px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)">
-                   ${icon(ob.overlayIcon, '', '14', '14')}
-                 </span>
-               </div>`
-            : icon(ob.icon, '', '32', '32');
+        const iconHtml = icon(ob.icon, '', '32', '32');
 
         const textContent = ob.html
             ? `<div style="font-size:.75rem;font-weight:500;line-height:1.4;color:${textColor}">${ob.html}</div>`

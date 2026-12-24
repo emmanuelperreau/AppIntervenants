@@ -150,7 +150,6 @@
 /* Grilles rémunération */
 .money-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 @media (min-width: 1024px) { .money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.money-grid-full { grid-column: 1 / -1; }
 
 /* Grille salaire : 3 colonnes metiers en desktop */
 .salary-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
@@ -179,7 +178,7 @@
 /* Filtre salaire */
 .salary-filter-bar { display: flex; gap: .5rem; margin-bottom: 1rem; }
 .salary-filter { padding: .375rem .75rem; border-radius: .5rem; font-size: .75rem; font-weight: 700; border: 1px solid; transition: all .15s; cursor: pointer; }
-.salary-filter.active, .salary-filter-active { background: #11183b; color: white; border-color: #11183b; }
+.salary-filter.active { background: #11183b; color: white; border-color: #11183b; }
 .salary-filter:not(.active) { background: white; color: #475569; border-color: #e2e8f0; }
 .salary-filter:not(.active):hover { border-color: #94a3b8; }
 
@@ -200,7 +199,6 @@
 .price-badge { font-size: .7rem; font-weight: 700; padding: .25rem .5rem; border-radius: .25rem; }
 .price-badge-base { background: #f1f5f9; color: #334155; }
 .price-badge-bonus { background: #ecfdf5; color: #059669; }
-.price-badge-alt { background: #fef9c3; color: #92400e; }
 .service-car { margin-top: .5rem; background: #f8fafc; border-radius: .375rem; padding: .5rem; display: flex; align-items: center; gap: .75rem; border: 1px solid #f1f5f9; }
 .service-car-icon { background: #2563eb; color: white; padding: .375rem; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .service-car-icon svg { width: 1rem; height: 1rem; }
@@ -243,11 +241,8 @@
 .shg-teal   { background: linear-gradient(135deg, #14b8a6, #059669); }
 .shg-pink   { background: linear-gradient(135deg, #ec4899, #f43f5e); }
 .shg-cyan   { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
-.shg-purple { background: linear-gradient(135deg, #8b5cf6, #a855f7); }
 .shg-navy   { background: linear-gradient(135deg, #11183b, #1e2952); }
 .shg-green-teal { background: linear-gradient(135deg, #059669, #14b8a6); }
-.shg-blue-teal  { background: linear-gradient(135deg, #0ea5e9, #0d9488); }
-.shg-violet { background: linear-gradient(135deg, #7c3aed, #9333ea); }
 
 /* Transport */
 .km-block { background: rgba(249,115,22,.08); padding: 1rem; border-radius: .75rem; border: 1px solid #fed7aa; }

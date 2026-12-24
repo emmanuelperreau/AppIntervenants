@@ -61,24 +61,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     background: #11183b; color: white; border-radius: .5rem;
 }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* ---------- Animations ---------- */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes slideUp {
-    from { transform: translateY(100%); opacity: 0; }
-    to   { transform: translateY(0);    opacity: 1; }
-}
 @keyframes slideIn {
     from { transform: translateX(100%); }
     to   { transform: translateX(0); }
 }
 .fade-in  { animation: fadeIn  0.3s ease-in-out; }
-.slide-up { animation: slideUp 0.5s ease-out forwards; }
 .slide-in { animation: slideIn 0.3s ease-out; }
 
 /* ---------- HEADER ---------- */
@@ -190,7 +183,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     padding: 1rem 1.25rem; border-bottom: 1px solid #f8fafc;
     display: flex; align-items: center; gap: .75rem;
 }
-.card-header-gradient { color: white; }
 .card-body { padding: 1rem 1.25rem; }
 
 /* ---------- INSTALL BANNER ---------- */
