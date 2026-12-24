@@ -39,9 +39,6 @@ body {
 @media (min-width: 768px) {
     body { padding-bottom: 8rem; }
 }
-@media (prefers-color-scheme: dark) {
-    body { background: #0f172a; color: #f1f5f9; }
-}
 
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; font-family: inherit; border: none; background: none; }
@@ -93,9 +90,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     border-bottom: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(0,0,0,.06);
 }
-@media (prefers-color-scheme: dark) {
-    .site-header { background: rgba(15,23,42,.95); border-bottom-color: #1e293b; }
-}
 .header-inner {
     max-width: 64rem; margin: 0 auto;
     padding: .75rem 1rem;
@@ -107,14 +101,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     font-size: .75rem; font-weight: 800; text-transform: uppercase;
     letter-spacing: .1em; color: #0d9488; margin-bottom: .125rem;
 }
-@media (prefers-color-scheme: dark) {
-    .header-supertitle { color: #2dd4bf; }
-}
 .header-agency-name {
     font-size: 1rem; font-weight: 700; color: #11183b; line-height: 1.2; margin: 0;
-}
-@media (prefers-color-scheme: dark) {
-    .header-agency-name { color: white; }
 }
 
 /* Bouton téléphone rapide */
@@ -126,13 +114,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .header-phone-btn:hover { background: #dbeafe; }
 .header-phone-btn:active { transform: scale(.95); }
-@media (prefers-color-scheme: dark) {
-    .header-phone-btn {
-        background: rgba(30,58,138,.3); border-color: #1e40af;
-        color: #93c5fd;
-    }
-    .header-phone-btn:hover { background: rgba(30,58,138,.5); }
-}
 .header-phone-icon {
     background: #3b82f6; color: white;
     padding: .375rem; border-radius: 50%;
@@ -143,9 +124,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     font-size: .7rem; font-weight: 700; text-transform: uppercase; color: #2563eb;
 }
 .header-phone-label-desktop .label-bottom { font-size: .7rem; font-weight: 700; }
-@media (prefers-color-scheme: dark) {
-    .header-phone-label-desktop .label-top { color: #60a5fa; }
-}
 .header-phone-label-mobile { font-size: .7rem; font-weight: 700; }
 @media (min-width: 640px) {
     .header-phone-label-desktop { display: flex; }
@@ -172,9 +150,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         max-width: 56rem;
     }
 }
-@media (prefers-color-scheme: dark) {
-    .nav-bar { background: rgba(15,23,42,.95); border-color: #1e293b; }
-}
 .nav-bar-inner {
     display: flex; justify-content: space-around; align-items: center;
     height: 100%; padding: 0 .25rem;
@@ -192,10 +167,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav-btn svg { width: 1.25rem; height: 1.25rem; }
 .nav-btn.active { color: #11183b; background: #eff6ff; }
 .nav-btn[data-color="blue"] { color: #3b82f6; }
-@media (prefers-color-scheme: dark) {
-    .nav-btn { color: #64748b; }
-    .nav-btn.active { color: white; background: #1e293b; }
-}
 .nav-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
 .nav-btn.active svg { stroke-width: 2.5px; transform: scale(1.1); }
 
@@ -215,15 +186,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     box-shadow: 0 1px 3px rgba(0,0,0,.06);
     border: 1px solid #f1f5f9; overflow: hidden;
 }
-@media (prefers-color-scheme: dark) {
-    .card { background: #1e293b; border-color: #334155; }
-}
 .card-header {
     padding: 1rem 1.25rem; border-bottom: 1px solid #f8fafc;
     display: flex; align-items: center; gap: .75rem;
-}
-@media (prefers-color-scheme: dark) {
-    .card-header { border-bottom-color: #334155; }
 }
 .card-header-gradient { color: white; }
 .card-body { padding: 1rem 1.25rem; }
