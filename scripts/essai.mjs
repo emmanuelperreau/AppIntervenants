@@ -119,7 +119,7 @@ for (redirige of [true, false]) {
   for (const o of ONGLETS) {
     await page.click('#btn-' + o, { timeout: 1000 }).catch(() => {});
     const texte = await page.innerText('#tab-' + o, { timeout: 1000 }).catch(() => '');
-    if (texte.trim().length < 80 || texte.includes("n'a pas pu se charger")) muets.push(o);
+    if (!await page.isVisible('#tab-' + o) || texte.trim().length < 80 || texte.includes("n'a pas pu se charger")) muets.push(o);
   }
   dire(!muets.length, `${hote}, hors ligne : les cinq onglets montrent leur contenu`, muets.join(', '));
   await lancer('/simulateur.html?agence=loches', 'Simulateur de Salaire', "hors ligne : le simulateur s'ouvre");

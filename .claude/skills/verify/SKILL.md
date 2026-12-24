@@ -20,7 +20,7 @@ Hors du conteneur cloud, Playwright manque : `npm i --no-save playwright && npx 
 | Tu as touché | Lance | Tu dois voir |
 |---|---|---|
 | un montant ou un texte qui change à une date | l'essai sans date, puis avec `--jour <le jour>` et un autre dossier `--images` | l'ancien, puis le nouveau (une date passée est ignorée : à faire avant le jour dit) |
-| le calcul du simulateur | `python3 -m http.server 8004`, puis `http://localhost:8004/simulateur.html?agence=loches&flux=./src/flux-metiers-niveaux.exemple.json` dans une fenêtre de navigation privée (sinon le navigateur ressert l'ancienne copie), avec un cas calculé à la main | le montant calculé à la main |
+| le calcul du simulateur | `python3 -m http.server 8004`, puis `http://localhost:8004/simulateur.html?agence=loches&flux=./src/flux-metiers-niveaux.exemple.json` dans une fenêtre de navigation privée neuve à chaque essai (sinon le navigateur ressert l'ancienne copie), avec un cas calculé à la main | le montant calculé à la main |
 | une adresse de lien | `node scripts/check-links.js` | aucun `FAIL` ; un `WARN` veut dire « non contrôlé » : l'ouvrir |
 | `sw.js`, un manifeste, un fichier ajouté ou retiré | rien de plus | les douze lignes « Cloudflare » et « GitHub Pages » en `OK` |
 
