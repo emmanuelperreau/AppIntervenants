@@ -7,7 +7,8 @@ Les intervenants O2 s'en servent pour estimer leur salaire et leurs heures. Ce q
 - un calcul faux (taux, SMIC, majorations, indemnités, arrondis) : un salarié croit à une erreur de paie ;
 - un secret ou une donnée personnelle réelle (nom, téléphone, mail, adresse) dans le diff : le dépôt est public, le push la publie ;
 - une grille salariale modifiée ici au lieu du SIRH (`src/grille-sirh.js` lit le flux public du SIRH) ;
-- un `sw.js` dont `CACHE_VERSION` n'est plus substituée par `scripts/build-site.sh` : les PWA installées restent sur l'ancienne version.
+- un `sw.js` dont `CACHE_VERSION` n'est plus substituée par `scripts/build-site.sh` : les PWA installées restent sur l'ancienne version ;
+- une application installée qui ne s'ouvre plus (`sw.js`, manifestes, fichier livré absent du précache, page gardée après la redirection des « .html » par Cloudflare Pages) : l'intervenant n'a plus rien chez un client sans réseau.
 
 ## Ce que tu rends
 - Chaque constat porte sa preuve : `fichier:ligne` et le cas qui casse. Mieux, un test Vitest qui échoue sur la tête.
