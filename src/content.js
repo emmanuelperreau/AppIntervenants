@@ -81,7 +81,7 @@ export const OBLIGATIONS = [
 ];
 
 /**
- * Liens documents affichés dans l'onglet "Docs".
+ * Liens documents affichés dans l'onglet « Documents ».
  * Les liens avec un `id` sont mis à jour dynamiquement via config.js (applyConfig).
  */
 export const DOCUMENTS = [
