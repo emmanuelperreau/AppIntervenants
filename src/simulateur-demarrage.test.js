@@ -116,10 +116,10 @@ describe('démarrage du simulateur', () => {
     );
     await vi.waitFor(() => expect(poste.options.length).toBe(2));
     expect(poste.options.map((/** @type {any} */ o) => o.textContent)).toEqual([
-      'GE2 (12.40 €)',
-      'GE3 (12.47 €)',
+      'GE2 (12,40 €)',
+      'GE3 (12,47 €)',
     ]);
-    expect(poste.options[Number(poste.value)].textContent).toBe('GE3 (12.47 €)');
+    expect(poste.options[Number(poste.value)].textContent).toBe('GE3 (12,47 €)');
     expect(page['input-rate'].value).toBe('12.47');
   });
 
@@ -191,7 +191,7 @@ describe('démarrage du simulateur', () => {
     await vi.waitFor(() => expect(poste.options.length).toBe(2));
     const affiche = poste.options[Number(poste.value)];
     expect(affiche, 'une option du sélecteur est affichée').toBeDefined();
-    expect(affiche.textContent).toBe(`GE2 (${page['input-rate'].value} €)`);
+    expect(affiche.textContent).toBe(`GE2 (${String(page['input-rate'].value).replace('.', ',')} €)`);
   });
 
   it('le 01/12 à minuit heure de Paris, SIRH muet : le simulateur prend le SMIC de config.js du jour', async () => {
@@ -206,7 +206,7 @@ describe('démarrage du simulateur', () => {
       page = installerPage(() => new Promise(() => {}));
       await import('./simulateur.js');
       expect(page['input-rate'].value).toBe('12.51');
-      expect(page['input-poste'].options[0].textContent).toBe('AM1 (12.51 €)');
+      expect(page['input-poste'].options[0].textContent).toBe('AM1 (12,51 €)');
     } finally {
       vi.useRealTimers();
     }

@@ -25,3 +25,11 @@ export function initSalaryFilter() {
         });
     });
 }
+
+/**
+ * Au téléphone, les métiers s'empilent sur plusieurs écrans : n'ouvrir que le premier, les autres à un geste.
+ */
+export function ouvrirSurUnMetier() {
+    if (window.matchMedia('(min-width: 1024px)').matches) return;
+    /** @type {HTMLElement|null} */ (document.querySelector('#salary-filters [data-filter]:not([data-filter="all"])'))?.click();
+}

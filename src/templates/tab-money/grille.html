@@ -1,115 +1,16 @@
-<!-- Banner Rémunération -->
-<div class="money-banner">
-    <div class="money-banner-bg1"></div>
-    <div class="money-banner-bg2"></div>
-    <div class="money-banner-content">
-        <div class="money-banner-top">
-            <div style="display:flex;align-items:flex-start;gap:.75rem">
-                <div class="money-banner-icon-wrap">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         width="24"
-                         height="24"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-                        <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
-                        <path d="M16 2v4" />
-                        <path d="M8 2v4" />
-                        <path d="M3 10h5" />
-                        <circle cx="17.5" cy="17.5" r="4.5" />
-                        <path d="M17.5 15v2.5l2 1" />
-                    </svg>
-                </div>
-                <div>
-                    <h2 class="money-banner-title" id="heading-money">Rémunération</h2>
-                    <p class="money-banner-sub">
-                        <span class="money-banner-pulse"></span>
-                        Virement le 7 du mois M+1
-                    </p>
-                </div>
-            </div>
-            <div class="money-banner-acompte-desktop">
-                <div class="money-banner-acompte-label">Acompte possible</div>
-                <div class="money-banner-acompte-value">le 26 du mois</div>
-            </div>
-        </div>
-        <div class="money-banner-cta">
-            <div class="money-banner-acompte-mobile">
-                <div class="money-banner-acompte-label">Acompte possible</div>
-                <div class="money-banner-acompte-value">le 26 du mois</div>
-            </div>
-            <a href="./simulateur.html" id="btn-simulator" class="sim-cta-btn">
-                <div class="sim-cta-btn-inner">
-                    <div class="sim-cta-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="10" x2="8.01" y2="10" /><line x1="12" y1="10" x2="12.01" y2="10" /><line x1="16" y1="10" x2="16.01" y2="10" /><line x1="8" y1="14" x2="8.01" y2="14" /><line x1="12" y1="14" x2="12.01" y2="14" /><line x1="16" y1="14" x2="16.01" y2="14" /><line x1="8" y1="18" x2="8.01" y2="18" /><line x1="12" y1="18" x2="12.01" y2="18" /><line x1="16" y1="18" x2="16.01" y2="18" />
-                        </svg>
-                    </div>
-                    <div class="sim-cta-text">
-                        <span class="sim-cta-title">Simulateur de salaire net</span>
-                        <span class="sim-cta-sub">Estimez votre gain mensuel</span>
-                    </div>
-                </div>
-                <div class="sim-cta-arrow">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6" />
-                    </svg>
-                </div>
-            </a>
-        </div>
-    </div>
-</div>
-<!-- Grille de salaire -->
+<h2 class="titre-ecran" id="heading-money">Rémunération</h2>
+<dl class="paie">
+    <div><dt>Virement</dt><dd>le 7 du mois M+1</dd></div>
+    <div><dt>Acompte possible</dt><dd>le 26 du mois</dd></div>
+</dl>
+<a href="./simulateur.html" id="btn-simulator" class="sim-cta">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" ry="2" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="10" x2="8.01" y2="10" /><line x1="12" y1="10" x2="12.01" y2="10" /><line x1="16" y1="10" x2="16.01" y2="10" /><line x1="8" y1="14" x2="8.01" y2="14" /><line x1="12" y1="14" x2="12.01" y2="14" /><line x1="16" y1="14" x2="16.01" y2="14" /><line x1="8" y1="18" x2="8.01" y2="18" /><line x1="12" y1="18" x2="12.01" y2="18" /><line x1="16" y1="18" x2="16.01" y2="18" /></svg>
+    <span class="tool-tile-texte"><strong>Simulateur de salaire net</strong><span>Estimez votre gain mensuel</span></span>
+    <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+</a>
 <div class="card">
-    <div class="card-header"
-         style="background:linear-gradient(135deg,#f8fafc,#fff);
-                border-bottom:1px solid #f1f5f9;
-                display:flex;
-                align-items:center;
-                gap:.75rem;
-                padding:1rem 1.25rem">
-        <div style="background:white;
-                    padding:.5rem;
-                    border-radius:.75rem;
-                    border:1px solid #f1f5f9;
-                    box-shadow:0 1px 3px rgba(0,0,0,.06);
-                    color:#11183b">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 width="20"
-                 height="20"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2"
-                 stroke-linecap="round"
-                 stroke-linejoin="round"
-                 aria-hidden="true">
-                <path d="M4 10h12" />
-                <path d="M4 14h9" />
-                <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" />
-            </svg>
-        </div>
-        <h3 style="font-weight:700;font-size:1rem;color:#1e293b;margin:0">Grille de Salaire</h3>
-    </div>
-    <div style="padding:1rem;background:#f8fafc">
+    <div class="card-header"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12" /> <path d="M4 14h9" /> <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></svg></span><div><h3>Grille de salaire</h3></div></div>
+    <div class="card-body">
         <!-- Filtre et grille : remplis par src/grille-rendu.js depuis le flux du SIRH -->
         <div class="salary-filter-bar" id="salary-filters"></div>
         <p class="grille-source" id="grille-source">Chargement de la grille…</p>

@@ -139,7 +139,7 @@ function remplirPostes() {
     posteEl.replaceChildren(...POSTES.map((p, i) => {
         const opt = document.createElement('option');
         opt.value       = String(i);
-        opt.textContent = `${p.label} (${p.rate.toFixed(2)} €)`;
+        opt.textContent = `${p.label} (${p.rate.toFixed(2).replace('.', ',')} €)`;
         return opt;
     }));
     // Le poste choisi s'il existe encore, sinon le premier : le sélecteur montre toujours une option.

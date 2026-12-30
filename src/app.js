@@ -4,7 +4,7 @@ import { renderObligations, renderDocuments } from './render-content.js';
 import { applyConfig } from './agency-config.js';
 import { initTabs } from './tabs.js';
 import { initInstallBanner } from './install-banner.js';
-import { initSalaryFilter } from './salary-filter.js';
+import { initSalaryFilter, ouvrirSurUnMetier } from './salary-filter.js';
 import { initAutoReload } from './auto-reload.js';
 import { registerServiceWorker } from './sw-register.js';
 import { GRILLE_SALARIALE, VOITURE_DE_SERVICE } from '../config.js';
@@ -25,7 +25,7 @@ async function init() {
 
     // 4 bis. Grille salariale lue dans le SIRH (sans bloquer la suite)
     chargerGrille(GRILLE_SALARIALE, { url: urlDuFlux(window.location), jour: jourDemande(window.location) })
-        .then(grille => afficherGrille(grille, VOITURE_DE_SERVICE))
+        .then(grille => { afficherGrille(grille, VOITURE_DE_SERVICE); ouvrirSurUnMetier(); })
         .catch(err => console.error('Erreur grille salariale :', err));
 
     // 5. Navigation par onglets
