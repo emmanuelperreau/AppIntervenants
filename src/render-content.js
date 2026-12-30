@@ -13,15 +13,15 @@ function groupe(titre, classe, lignes) {
 }
 
 /**
- * Génère les obligations dans #obligations-grid : ce qu'il faut faire, puis ce qui est interdit.
+ * Génère les obligations dans #obligations-grid : ce qui est interdit, puis ce qu'il faut faire.
  */
 export function renderObligations() {
     const container = document.getElementById('obligations-grid');
     if (!container) return;
     const interdit = (/** @type {{text:string}} */ o) => o.text.startsWith('Ne pas');
     container.innerHTML =
-        groupe('À faire', '', OBLIGATIONS.filter(o => !interdit(o))) +
-        groupe('À ne pas faire', 'obligations-interdits', OBLIGATIONS.filter(interdit));
+        groupe('À ne pas faire', 'obligations-interdits', OBLIGATIONS.filter(interdit)) +
+        groupe('À faire', '', OBLIGATIONS.filter(o => !interdit(o)));
 }
 
 /**

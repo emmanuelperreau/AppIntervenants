@@ -27,7 +27,7 @@ export function initInstallBanner() {
         e.preventDefault();
         deferredPrompt = e;
         if (isMobile && !isStandalone && !wasDismissedRecently()) {
-            if (installBtnNative) installBtnNative.classList.remove('hidden');
+            if (installBtnNative) installBtnNative.classList.add('visible');
             if (installBanner)   installBanner.classList.add('visible');
         }
     });
