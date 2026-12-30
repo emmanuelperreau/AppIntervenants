@@ -28,6 +28,7 @@ export function initInstallBanner() {
         deferredPrompt = e;
         if (isMobile && !isStandalone && !wasDismissedRecently()) {
             if (installBtnNative) installBtnNative.classList.add('visible');
+            if (installSteps)     installSteps.classList.remove('visible');
             if (installBanner)   installBanner.classList.add('visible');
         }
     });
@@ -35,10 +36,9 @@ export function initInstallBanner() {
     /** @type {any} */ (window).installPWA = function () {
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((/** @type {any} */ choice) => {
-            if (choice.outcome === 'accepted') {
-                if (installBanner) installBanner.classList.remove('visible');
-            }
+        // Acceptée ou refusée, la fenêtre d'Android ne se rouvre pas : le bouton ne ferait plus rien.
+        deferredPrompt.userChoice.then(() => {
+            if (installBanner) installBanner.classList.remove('visible');
             deferredPrompt = null;
         });
     };
