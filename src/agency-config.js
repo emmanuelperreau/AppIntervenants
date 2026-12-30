@@ -24,9 +24,6 @@ export function applyConfig() {
 
         const headerPhoneLabel = document.getElementById('header-phone-label');
         if (headerPhoneLabel) headerPhoneLabel.textContent = config.telephone.label;
-
-        const headerPhoneLabelMobile = document.getElementById('header-phone-label-mobile');
-        if (headerPhoneLabelMobile) headerPhoneLabelMobile.textContent = config.telephone.label;
     }
 
     // Home

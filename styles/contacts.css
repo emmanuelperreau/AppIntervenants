@@ -27,4 +27,4 @@
 .urgence-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
 .urgence-texte strong { font-size: 1.0625rem; }
 .urgence-texte span { font-size: .875rem; }
-.urgence-bar-num { background: white; color: var(--rouge); padding: .375rem 1rem; border-radius: 9999px; font-weight: 700; font-size: 1.25rem; }
+.urgence-bar-num { background: white; color: var(--rouge); min-height: 2.75rem; padding: .375rem 1.125rem; display: flex; align-items: center; border-radius: 9999px; font-weight: 700; font-size: 1.25rem; }

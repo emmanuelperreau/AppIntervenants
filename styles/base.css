@@ -30,7 +30,6 @@
    l'interdit, l'ambre pour une mise en garde. Rien d'autre n'a de couleur. */
 :root {
     --navy: #11183b;
-    --navy-2: #1e2952;
     --accent: #0f766e;
     --accent-fond: #e6f4f1;
     --fond: #f3f5f9;
@@ -115,12 +114,9 @@ svg { flex-shrink: 0; }
 .header-phone-btn:active { background: #dfe4ec; }
 .header-phone-icon { color: var(--accent); display: flex; }
 .header-phone-icon svg { width: 1rem; height: 1rem; fill: currentColor; stroke: currentColor; }
-.header-phone-label-desktop { display: none; flex-direction: column; }
+.header-phone-label-desktop { display: flex; flex-direction: column; }
 .header-phone-label-desktop .label-top { font-size: .75rem; font-weight: 400; color: var(--encre-2); }
-@media (min-width: 640px) {
-    .header-phone-label-desktop { display: flex; }
-    .header-phone-label-mobile { display: none; }
-}
+@media (min-width: 768px) { .header-inner { padding-left: 1.5rem; padding-right: 1.5rem; } }
 
 /* ---------- NAVIGATION ---------- */
 .nav-bar-wrapper {
@@ -133,7 +129,7 @@ svg { flex-shrink: 0; }
 .nav-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem;
     flex: 1 1 0; min-width: 0; padding: 0; color: var(--encre-2);
-    font-size: .75rem; font-weight: 600; line-height: 1.2; position: relative;
+    font-size: .8125rem; font-weight: 600; line-height: 1.2; position: relative;
 }
 .nav-btn svg { width: 1.375rem; height: 1.375rem; }
 .nav-btn.active { color: var(--accent); }
@@ -145,7 +141,8 @@ svg { flex-shrink: 0; }
 
 @media (max-width: 359px) {
     .header-supertitle, .header-brand > svg { display: none; }
-    .nav-btn { font-size: .6875rem; letter-spacing: -.02em; }
+    .equip-grid li { padding: .625rem .5rem; }
+    .nav-btn { font-size: .75rem; letter-spacing: -.02em; }
 }
 
 /* ---------- MAIN CONTENT ---------- */
@@ -184,6 +181,7 @@ svg { flex-shrink: 0; }
 @media (min-width: 768px) {
     .install-banner { left: auto; width: 24rem; right: 1rem; }
 }
+@media (max-width: 480px) { .install-banner-icon { display: none; } }
 .install-banner.visible { display: block; }
 .install-banner-inner { display: flex; align-items: flex-start; gap: 1rem; }
 .install-banner-icon {

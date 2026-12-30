@@ -2,7 +2,7 @@
 
 /**
  * Les 18 obligations de l'intervenant au quotidien.
- * Chaque entrée génère une ligne dans l'onglet "Quotidien" ; celles qui commencent par « Ne pas » sont regroupées à la fin.
+ * Chaque entrée génère une ligne dans l'onglet "Quotidien" ; celles qui commencent par « Ne pas » sont regroupées en tête.
  * @type {readonly {icon:string,text:string}[]}
  */
 export const OBLIGATIONS = [
