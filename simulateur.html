@@ -63,10 +63,11 @@
                     Estimation indicative. Les montants réels peuvent varier selon votre situation personnelle et fiscale.
                 </p>
             </div>
+            <div class="sim-colonne">
             <!-- 1. Contrat -->
             <div class="sim-card">
                 <div class="sim-card-header">
-                    <h3>Votre Contrat</h3>
+                    <h3>Votre contrat</h3>
                 </div>
                 <div class="sim-card-body">
                     <div class="sim-field">
@@ -87,7 +88,7 @@
                         </div>
                     </div>
                     <div class="sim-field">
-                        <label for="input-hours">Durée Hebdo</label>
+                        <label for="input-hours">Durée par semaine</label>
                         <div class="sim-input-wrap">
                             <input type="number"
                                    id="input-hours"
@@ -118,7 +119,7 @@
             <!-- 2. Variables -->
             <div class="sim-card">
                 <div class="sim-card-header">
-                    <h3>Éléments Variables</h3>
+                    <h3>Éléments variables</h3>
                 </div>
                 <div class="sim-card-body">
                     <div class="sim-field">
@@ -143,7 +144,7 @@
                                    max="31"
                                    aria-describedby="sim-help-info"
                                    class="sim-input">
-                            <span class="sim-unit">/ mois</span>
+                            <span class="sim-unit"></span>
                         </div>
                     </div>
                     <div class="sim-field">
@@ -163,23 +164,25 @@
                     </div>
                 </div>
             </div>
+            </div>
+            <div class="sim-colonne sim-resultats">
             <!-- 3. Avantages annuels -->
             <div class="sim-annual-card">
-                <h3>Avantages &amp; Primes (Annuels/Ponctuels)</h3>
+                <h3>Avantages et primes, sur l'année</h3>
                 <div class="sim-annual-row">
-                    <span class="label">Chèques Cadeau</span>
+                    <span class="label">Chèques cadeaux</span>
                     <span id="val-sim-cheques-cadeaux" class="val">-- €</span>
                 </div>
                 <div class="sim-annual-row">
-                    <span class="label">Chèques Vacances</span>
+                    <span class="label">Chèques vacances</span>
                     <span id="val-sim-cheques-vacances" class="val">-- €</span>
                 </div>
-                <div class="sim-annual-row sim-annual-sep">
-                    <span class="label">Heures Complémentaires (Estim.)</span>
+                <div class="sim-annual-row">
+                    <span class="label">Heures complémentaires (estimation)</span>
                     <span id="res-heures-comp" class="val">--,-- €</span>
                 </div>
                 <div class="sim-annual-row">
-                    <span class="label">Prime Carburant (Estim.)</span>
+                    <span class="label">Prime carburant (estimation)</span>
                     <span id="res-prime-carburant" class="val">--,-- €</span>
                 </div>
             </div>
@@ -188,11 +191,11 @@
                 <div class="sim-total-main">
                     <div>
                         <h3>Gain net mensuel moyen</h3>
-                        <p>Lissé sur l'année (inclus primes)</p>
+                        <p>Lissé sur l'année, primes incluses</p>
                     </div>
                     <div style="text-align:right">
                         <span id="res-total-moyen" class="sim-total-amount">--,-- €</span>
-                        <span class="sim-total-smic">Smic net: <span id="res-smic-mensuel">--,-- €</span></span>
+                        <span class="sim-total-smic">Smic net : <span id="res-smic-mensuel">--,-- €</span></span>
                     </div>
                 </div>
                 <div class="sim-total-footer">
@@ -202,6 +205,7 @@
                         <span class="footer-smic">Smic net / heure : <span id="res-smic-horaire">--,-- €</span></span>
                     </div>
                 </div>
+            </div>
             </div>
             <!-- Coût employeur -->
             <div class="sim-cout pb-safe">

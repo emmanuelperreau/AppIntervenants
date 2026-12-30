@@ -1,527 +1,66 @@
-<h2 class="sr-only">Quotidien</h2>
-<!-- Ligne 1 : Téléphone & Sécurité -->
-<div style="display:grid;grid-template-columns:1fr;gap:1.5rem">
-    <div style="display:grid;grid-template-columns:1fr;gap:1.5rem">
-        <div class="daily-top-grid">
-            <!-- Téléphone & Scan -->
-            <div class="card daily-phone-card">
-                <div class="card-header section-header-gradient shg-navy">
-                    <div class="icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
-                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
-                        </svg>
-                    </div>
-                    <h3>Téléphone &amp; Scan</h3>
-                </div>
-                <div class="card-body"
-                     style="display:flex;
-                            flex-direction:column;
-                            gap:1.25rem">
-                    <div class="phone-split">
-                        <!-- Scan obligatoire -->
-                        <div style="background:#11183b;
-                                    border-radius:1rem;
-                                    padding:1.25rem;
-                                    color:white;
-                                    display:flex;
-                                    flex-direction:column;
-                                    justify-content:center">
-                            <div style="display:flex;gap:1rem;align-items:center">
-                                <div style="background:rgba(255,255,255,.2);
-                                            padding:.75rem;
-                                            border-radius:.75rem">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         width="28"
-                                         height="28"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="#5eead4"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round"
-                                         aria-hidden="true">
-                                        <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="4" y="4" width="5" height="5" /><rect x="15" y="4" width="5" height="5" /><rect x="4" y="15" width="5" height="5" />
-                                        <path d="M14 14h3" />
-                                        <path d="M14 18h3" />
-                                        <path d="M14 21h3" />
-                                        <path d="M17 14h4v4" />
-                                        <path d="M17 21h4v-3" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 style="font-weight:700;font-size:1.125rem;line-height:1;margin:0">Scan</h4>
-                                    <span style="display:inline-block;
-                                                 margin-top:.5rem;
-                                                 background:#ef4444;
-                                                 color:white;
-                                                 font-size:.7rem;
-                                                 font-weight:700;
-                                                 padding:.125rem .5rem;
-                                                 border-radius:.25rem">OBLIGATOIRE</span>
-                                </div>
-                            </div>
-                            <p style="margin-top:1rem;font-size:.7rem;color:#cbd5e1;line-height:1.5">
-                                À réaliser au début et à la fin de chaque intervention. Garantit le paiement de vos heures.
-                            </p>
-                        </div>
-                        <!-- Usage professionnel -->
-                        <div style="background:white;
-                                    border-radius:.75rem;
-                                    border:1px solid #f1f5f9;
-                                    display:flex;
-                                    flex-direction:column">
-                            <div style="background:#f8fafc;
-                                        border-radius:.5rem .5rem 0 0;
-                                        padding:.75rem;
-                                        margin-bottom:.25rem">
-                                <h4 style="font-weight:700;
-                                           color:#1e293b;
-                                           font-size:.875rem;
-                                           display:flex;
-                                           align-items:center;
-                                           gap:.5rem;
-                                           margin:0">
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                         width="16"
-                                         height="16"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="#0d9488"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round"
-                                         aria-hidden="true">
-                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
-                                    </svg>
-                                    Usage Professionnel
-                                </h4>
-                            </div>
-                            <div style="padding:.75rem;
-                                        display:grid;
-                                        grid-template-columns:1fr 1fr;
-                                        gap:.5rem;
-                                        flex:1">
-                                <div style="text-align:center;
-                                            padding:.5rem;
-                                            background:rgba(239,246,255,.5);
-                                            border-radius:.5rem;
-                                            display:flex;
-                                            flex-direction:column;
-                                            justify-content:center">
-                                    <span style="font-weight:700;color:#1d4ed8;font-size:.875rem">Illimités</span>
-                                    <span style="color:#64748b;font-size:.7rem">Appels &amp; SMS</span>
-                                </div>
-                                <div style="text-align:center;
-                                            padding:.5rem;
-                                            background:rgba(240,253,250,.5);
-                                            border-radius:.5rem;
-                                            display:flex;
-                                            flex-direction:column;
-                                            justify-content:center">
-                                    <span style="font-weight:700;color:#0f766e;font-size:.875rem">4 Go + GPS</span>
-                                    <span style="font-size:.7rem;color:#64748b">Waze / Maps</span>
-                                </div>
-                            </div>
-                            <p style="font-size:.7rem;color:#64748b;text-align:center;padding:.5rem">Usage personnel autorisé</p>
-                        </div>
-                    </div>
-                    <!-- Bons comportements -->
-                    <div style="background:#007a65;
-                                color:white;
-                                padding:1rem;
-                                border-radius:.75rem">
-                        <h4 style="font-weight:700;
-                                   font-size:.875rem;
-                                   display:flex;
-                                   align-items:center;
-                                   gap:.5rem;
-                                   margin:0 0 .5rem">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 width="16"
-                                 height="16"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="white"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                                <polyline points="22 4 12 14.01 9 11.01" />
-                            </svg>
-                            Les bons comportements :
-                        </h4>
-                        <ul style="font-size:.7rem;
-                                   line-height:1.6;
-                                   font-weight:500;
-                                   padding-left:1rem;
-                                   margin:0">
-                            <li>Laisser la localisation activée (elle n'est pas enregistrée ni communiquée à l'agence).</li>
-                            <li>Être joignable sur vos heures de travail.</li>
-                            <li>Emporter le téléphone chargé en prestation.</li>
-                            <li>
-                                QR Code HS/Absent ? Faire un <strong>Scan Manuel</strong> et prévenir l'agence.
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Équipements & Sécurité -->
-            <div class="card">
-                <div class="card-header section-header-gradient shg-orange">
-                    <div class="icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
-                            <path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z" />
-                            <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" />
-                            <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
-                        </svg>
-                    </div>
-                    <h3>Équipements &amp; Sécurité</h3>
-                </div>
-                <div class="card-body"
-                     style="display:flex;
-                            flex-direction:column;
-                            gap:1.25rem">
-                    <div class="equip-grid">
-                        <div style="background:rgba(249,115,22,.08);
-                                    padding:.75rem;
-                                    border-radius:.5rem;
-                                    border:1px solid #fed7aa;
-                                    display:flex;
-                                    align-items:center;
-                                    justify-content:center;
-                                    gap:.5rem">
-                            <div style="background:white;
-                                        padding:.375rem;
-                                        border-radius:50%;
-                                        color:#f97316">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="20"
-                                     height="20"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                                </svg>
-                            </div>
-                            <span style="font-size:.7rem;font-weight:700;color:#334155">Guides</span>
-                        </div>
-                        <div style="background:rgba(249,115,22,.08);
-                                    padding:.75rem;
-                                    border-radius:.5rem;
-                                    border:1px solid #fed7aa;
-                                    display:flex;
-                                    align-items:center;
-                                    justify-content:center;
-                                    gap:.5rem">
-                            <div style="background:white;
-                                        padding:.375rem;
-                                        border-radius:50%;
-                                        color:#f97316">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="20"
-                                     height="20"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0z" />
-                                    <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0z" />
-                                    <path d="M16 17h4" />
-                                    <path d="M4 13h4" />
-                                </svg>
-                            </div>
-                            <span style="font-size:.7rem;font-weight:700;color:#334155">Chaussures</span>
-                        </div>
-                        <div style="background:rgba(249,115,22,.08);
-                                    padding:.75rem;
-                                    border-radius:.5rem;
-                                    border:1px solid #fed7aa;
-                                    display:flex;
-                                    align-items:center;
-                                    justify-content:center;
-                                    gap:.5rem">
-                            <div style="background:white;
-                                        padding:.375rem;
-                                        border-radius:50%;
-                                        color:#f97316">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="20"
-                                     height="20"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z" />
-                                </svg>
-                            </div>
-                            <span style="font-size:.7rem;font-weight:700;color:#334155">Tablier/Gants</span>
-                        </div>
-                        <div style="background:rgba(249,115,22,.08);
-                                    padding:.75rem;
-                                    border-radius:.5rem;
-                                    border:1px solid #fed7aa;
-                                    display:flex;
-                                    align-items:center;
-                                    justify-content:center;
-                                    gap:.5rem">
-                            <div style="background:white;
-                                        padding:.375rem;
-                                        border-radius:50%;
-                                        color:#f97316">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="20"
-                                     height="20"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                                    <polyline points="9 12 11 14 15 10" />
-                                </svg>
-                            </div>
-                            <span style="font-size:.7rem;font-weight:700;color:#334155">Gilet/Bracelet</span>
-                        </div>
-                    </div>
-                    <p style="font-size:.7rem;color:#64748b;text-align:center">
-                        Matériel fourni par l'agence. À porter <strong style="color:#ea580c;text-transform:uppercase">obligatoirement</strong>.
-                    </p>
-                    <!-- Interdits -->
-                    <div style="background:#fef2f2;
-                                border:1px solid #fecaca;
-                                border-radius:.75rem;
-                                padding:.75rem">
-                        <h4 style="font-size:.7rem;
-                                   font-weight:700;
-                                   color:#dc2626;
-                                   text-transform:uppercase;
-                                   margin:0 0 .5rem;
-                                   display:flex;
-                                   align-items:center;
-                                   gap:.25rem">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                 width="12"
-                                 height="12"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-                                <circle cx="12" cy="12" r="10" /><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-                            </svg>
-                            Interdits (Sécurité)
-                        </h4>
-                        <ul style="display:flex;
-                                   flex-direction:column;
-                                   gap:.375rem;
-                                   list-style:none;
-                                   padding:0;
-                                   margin:0">
-                            <li style="display:flex;
-                                       align-items:center;
-                                       gap:.5rem;
-                                       font-size:.7rem;
-                                       color:#991b1b">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="12"
-                                     height="12"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" />
-                                </svg>
-                                Ne pas monter sur chaises/tables.
-                            </li>
-                            <li style="display:flex;
-                                       align-items:center;
-                                       gap:.5rem;
-                                       font-size:.7rem;
-                                       color:#991b1b">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="12"
-                                     height="12"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <rect x="6" y="3" width="5" height="18" rx="1" /><rect x="14" y="3" width="4" height="11" rx="1" />
-                                    <path d="M2 7v2" />
-                                    <path d="M2 3v2" />
-                                </svg>
-                                Escabeau : Maximum 3 marches.
-                            </li>
-                            <li style="display:flex;
-                                       align-items:center;
-                                       gap:.5rem;
-                                       font-size:.7rem;
-                                       color:#991b1b">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="12"
-                                     height="12"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="2"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round"
-                                     aria-hidden="true">
-                                    <circle cx="8" cy="8" r="6" />
-                                    <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
-                                    <path d="M7 6h1v4" />
-                                    <path d="m16.71 13.88.7.71-2.82 2.82" />
-                                </svg>
-                                Charges : Pas plus de 25 kg.
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Ligne 2 : Fiche de route & Cahier de liaison -->
-    <div style="display:grid;grid-template-columns:1fr;gap:1.5rem">
-        <div class="duo-md">
-            <div class="card">
-                <div class="card-header section-header-gradient shg-teal">
-                    <div class="icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
-                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                        </svg>
-                    </div>
-                    <h3>Fiche de Route</h3>
-                </div>
-                <div class="card-body">
-                    <p style="font-size:.7rem;
-                              color:#475569;
-                              margin:0 0 .75rem;
-                              font-weight:500">
-                        Disponible sur l'appli <strong>O2 et Nous</strong> &amp; au domicile client. C'est votre guide pour une prestation réussie : <strong>Respect scrupuleux des consignes = Client Satisfait !</strong>
-                    </p>
-                    <div style="background:#c96b47;
-                                color:white;
-                                padding:1rem;
-                                border-radius:.75rem">
-                        <p style="font-size:.7rem;line-height:1.5;margin:0">
-                            Données erronées ou manquantes ? <strong style="text-decoration:underline">Informez immédiatement</strong> l'agence pour rectification.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-header section-header-gradient shg-pink">
-                    <div class="icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
-                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                        </svg>
-                    </div>
-                    <h3>Cahier de Liaison</h3>
-                </div>
-                <div class="card-body">
-                    <p style="font-size:.7rem;
-                              color:#475569;
-                              margin:0 0 .75rem;
-                              font-weight:500">
-                        Le lien essentiel entre vous, le client et l'agence pour communiquer.
-                    </p>
-                    <div style="background:#c2185b;
-                                color:white;
-                                padding:1rem;
-                                border-radius:.75rem">
-                        <h4 style="font-weight:700;font-size:.875rem;margin:0 0 .25rem">Remplissage OBLIGATOIRE :</h4>
-                        <p style="font-size:.7rem;line-height:1.5;margin:0">
-                            À chaque fin de prestation : notez les tâches réalisées + une formule de politesse.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Ligne 3 : Obligations -->
+<h2 class="titre-ecran">Quotidien</h2>
+<div class="cartes-2">
     <div class="card">
-        <div class="card-header section-header-gradient shg-teal">
-            <div class="icon-box">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="20"
-                     height="20"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
-                </svg>
-            </div>
-            <h3>Obligations au quotidien</h3>
-        </div>
+        <div class="card-header"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg></span><div><h3>Téléphone et scan</h3></div></div>
         <div class="card-body">
-            <div id="obligations-grid" class="obligations-grid"></div>
-            <div style="margin-top:1.5rem;text-align:center">
-                <p style="color:#dc2626;font-weight:700;font-size:.7rem">
-                    Les salariés ont un droit de retrait si les conditions de la prestation mettent en péril leur santé ou leur intégrité.
-                </p>
+            <div class="fort">
+                <p class="fort-titre"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="4" y="4" width="5" height="5" /><rect x="15" y="4" width="5" height="5" /><rect x="4" y="15" width="5" height="5" /> <path d="M14 14h3" /> <path d="M14 18h3" /> <path d="M14 21h3" /> <path d="M17 14h4v4" /> <path d="M17 21h4v-3" /></svg> Scan <span class="etiquette">Obligatoire</span></p>
+                <p>À réaliser au début et à la fin de chaque intervention. Garantit le paiement de vos heures.</p>
+            </div>
+            <h4>Usage professionnel</h4>
+            <dl class="faits">
+                <div><dt>Appels et SMS</dt><dd>Illimités</dd></div>
+                <div><dt>Internet (Waze, Maps)</dt><dd>4 Go + GPS</dd></div>
+            </dl>
+            <p class="note">Usage personnel autorisé</p>
+            <h4>Les bons comportements</h4>
+            <ul class="puces">
+                <li>Laisser la localisation activée (elle n'est pas enregistrée ni communiquée à l'agence).</li>
+                <li>Être joignable sur vos heures de travail.</li>
+                <li>Emporter le téléphone chargé en prestation.</li>
+                <li>QR code HS ou absent ? Faire un <strong>scan manuel</strong> et prévenir l'agence.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z" /> <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M4 15v-3a8 8 0 0 1 16 0v3" /></svg></span><div><h3>Équipements et sécurité</h3></div></div>
+        <div class="card-body">
+            <ul class="equip-grid">
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /> <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>Guides</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0z" /> <path d="M16 17h4" /> <path d="M4 13h4" /></svg>Chaussures</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z" /></svg>Tablier / gants</li>
+                <li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /> <polyline points="9 12 11 14 15 10" /></svg>Gilet / bracelet</li>
+            </ul>
+            <p>Matériel fourni par l'agence. À porter <strong>obligatoirement</strong>.</p>
+            <div class="alerte">
+                <h4><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" /></svg> Interdits (sécurité)</h4>
+                <ul class="puces">
+                    <li>Ne pas monter sur chaises ou tables.</li>
+                    <li>Escabeau : maximum 3 marches.</li>
+                    <li>Charges : pas plus de 25 kg.</li>
+                </ul>
             </div>
         </div>
     </div>
+    <div class="card">
+        <div class="card-header"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /> <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg></span><div><h3>Fiche de route</h3></div></div>
+        <div class="card-body">
+            <p>Disponible sur l'appli <strong>O2 et Nous</strong> et au domicile client. C'est votre guide pour une prestation réussie : <strong>respect scrupuleux des consignes = client satisfait !</strong></p>
+            <p class="avis">Données erronées ou manquantes ? <strong>Informez immédiatement</strong> l'agence pour rectification.</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /> <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></span><div><h3>Cahier de liaison</h3></div></div>
+        <div class="card-body">
+            <p>Le lien essentiel entre vous, le client et l'agence pour communiquer.</p>
+            <p class="avis"><strong>Remplissage obligatoire</strong> à chaque fin de prestation : notez les tâches réalisées et une formule de politesse.</p>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg></span><div><h3>Obligations au quotidien</h3></div></div>
+    <div class="card-body">
+        <div id="obligations-grid"></div>
+        <p class="avis">Les salariés ont un <strong>droit de retrait</strong> si les conditions de la prestation mettent en péril leur santé ou leur intégrité.</p>
+    </div>
+</div>

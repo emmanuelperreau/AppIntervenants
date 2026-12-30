@@ -159,9 +159,8 @@ export function afficherGrille(grille, voituresDeService) {
     filtres.replaceChildren(
       tous,
       ...grille.metiers.map((m) => {
-        const b = el('button', 'salary-filter', m.cle.toUpperCase());
+        const b = el('button', 'salary-filter', m.titre);
         b.dataset.filter = m.cle;
-        b.title = m.titre;
         return b;
       })
     );

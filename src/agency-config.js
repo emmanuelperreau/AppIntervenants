@@ -105,7 +105,7 @@ export function applyConfig() {
 
     // Valeurs dynamiques depuis GRILLE_SALARIALE
     const dynamicValues = {
-        'val-taux-km':              g.kmRate + ' €',
+        'val-taux-km':              String(g.kmRate).replace('.', ',') + ' €',
         'val-prime-carburant':      g.primeCarburantMax + ' €',
         'val-ticket':               g.ticketValue + ' €',
         'val-cheques-cadeaux':      g.chequesCadeaux + ' €',
