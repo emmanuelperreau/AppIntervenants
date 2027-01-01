@@ -24,7 +24,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Une PR brouillon ne joue rien : passée prête, elle rejouerait le même commit, et sa seconde relecture
+  # annulait la première.
   ci:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -47,6 +50,7 @@ jobs:
           path: _site
 
   links:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
